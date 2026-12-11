@@ -136,6 +136,13 @@
           <span id="journal-count-badge" class="hidden px-1.5 py-0.2 rounded-full bg-goldLux-500 text-emeraldLux-950 text-[10px] font-bold">0</span>
         </button>
 
+        <!-- Tombol Bookmark & Riwayat Bacaan -->
+        <button id="open-bookmark-btn" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition flex items-center gap-1.5 text-xs font-medium relative" title="Ayat Favorit & Riwayat Bacaan">
+          <i data-lucide="bookmark" class="w-4 h-4 text-goldLux-400"></i>
+          <span class="hidden sm:inline">Bookmark</span>
+          <span id="bookmark-count-badge" class="hidden px-1.5 py-0.2 rounded-full bg-goldLux-500 text-emeraldLux-950 text-[10px] font-bold">0</span>
+        </button>
+
         <!-- Tombol Smart AI & Global Search -->
         <button id="open-ai-search-btn" class="px-2.5 sm:px-3 py-2 rounded-xl bg-goldLux-500 hover:bg-goldLux-400 text-emeraldLux-950 transition flex items-center gap-1.5 text-xs font-bold shadow-md" title="Pencarian Kompleks & Tanya AI Qur'an">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
@@ -278,6 +285,17 @@
           <span class="text-[11px]">Ukuran Arab:</span>
           <input type="range" id="font-size-slider-mobile" min="24" max="48" value="32" class="w-24 accent-goldLux-500">
         </div>
+      </div>
+
+      <!-- Banner Riwayat Terakhir Dibaca -->
+      <div id="last-read-banner" class="hidden items-center justify-between gap-3 bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl px-4 py-2.5 text-xs text-emerald-950 dark:text-emerald-200">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="history" class="w-4 h-4 text-emeraldLux-800 dark:text-goldLux-400 shrink-0"></i>
+          <span class="truncate">Terakhir dibaca: <strong id="last-read-label">-</strong></span>
+        </div>
+        <button type="button" id="resume-last-read-btn" class="px-3 py-1 rounded-lg bg-emeraldLux-900 hover:bg-emeraldLux-800 text-goldLux-400 font-semibold text-[11px] shrink-0 transition">
+          Lanjutkan
+        </button>
       </div>
 
       <!-- Bismillah Banner -->
@@ -648,6 +666,45 @@
     </div>
   </div>
 
+  <!-- ========================================================================= -->
+  <!-- MODAL 6: BOOKMARK AYAT FAVORIT & RIWAYAT TERAKHIR DIBACA                -->
+  <!-- ========================================================================= -->
+  <div id="bookmark-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-2 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-3xl h-[86vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div class="islamic-pattern px-5 py-4 text-white flex items-center justify-between border-b border-goldLux-500/30 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-goldLux-500 text-emeraldLux-950 flex items-center justify-center shadow">
+            <i data-lucide="bookmark" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base">Bookmark Ayat & Riwayat Bacaan</h3>
+            <p class="text-[11px] text-emerald-200/80">Akses cepat ayat favorit tersimpan dan jejak bacaan terakhir Anda</p>
+          </div>
+        </div>
+        <button id="close-bookmark-modal" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="px-5 pt-2.5 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-3">
+          <button type="button" data-bktab="bookmarks" class="bk-tab-btn active py-2.5 px-3 text-xs font-bold border-b-2 border-goldLux-500 text-emeraldLux-900 dark:text-goldLux-400">
+            Ayat Favorit (<span id="bk-tab-count">0</span>)
+          </button>
+          <button type="button" data-bktab="history" class="bk-tab-btn py-2.5 px-3 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+            Riwayat Bacaan (<span id="hist-tab-count">0</span>)
+          </button>
+        </div>
+        <button type="button" id="clear-history-btn" class="hidden text-[11px] text-red-500 hover:underline font-medium">
+          Hapus Riwayat
+        </button>
+      </div>
+
+      <div id="bk-view-bookmarks" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div id="bk-view-history" class="hidden flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+    </div>
+  </div>
+
   <!-- Bottom Navigation Bar Khusus Mobile -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-2 flex items-center justify-around text-[10px] font-medium">
     <button id="mobile-nav-surah" class="flex flex-col items-center gap-1 text-emeraldLux-900 dark:text-goldLux-400">
@@ -701,7 +758,10 @@
       isRecording: false,
       lastCorrectionText: '',
       // State Journal Language Qur'an
-      journalEntries: []
+      journalEntries: [],
+      // State Bookmark & Riwayat Bacaan
+      bookmarkedAyahs: [],
+      readHistory: []
     };
 
     // Ensiklopedia Definisi Sifatul Huruf (Untuk Penjelasan saat Badge Diklik & Tab Khusus Sifat Huruf)
@@ -988,6 +1048,7 @@
       if (window.lucide) lucide.createIcons();
       initTheme();
       loadJournalFromStorage();
+      loadBookmarksAndHistoryFromStorage();
       renderSifatEncyclopediaHTML('sifat-guide-body');
       renderSifatEncyclopediaHTML('word-modal-sifat-encyclopedia');
       bindEvents();
@@ -1263,6 +1324,9 @@
                     <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
                     <span>Jurnal</span>
                   </button>
+                  <button onclick="toggleBookmarkAyah(${surahNumber}, ${numberInSurah})" class="p-2 rounded-xl ${isBookmarkedAyah(surahNumber, numberInSurah) ? 'bg-amber-100 dark:bg-amber-950 text-goldLux-600 dark:text-goldLux-400 ring-1 ring-goldLux-500/50' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'} hover:bg-goldLux-500/20 transition" title="${isBookmarkedAyah(surahNumber, numberInSurah) ? 'Hapus dari Bookmark' : 'Simpan ke Bookmark'}">
+                    <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarkedAyah(surahNumber, numberInSurah) ? 'fill-current' : ''}"></i>
+                  </button>
                   <button onclick="playSingleAyah(${idx})" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-goldLux-500/20 text-emeraldLux-900 dark:text-goldLux-400 transition" title="Putar Audio Syaikh">
                     <i data-lucide="volume-2" class="w-4 h-4"></i>
                   </button>
@@ -1305,6 +1369,10 @@
         renderHijaiyahChart(combinedFreqMap);
 
         if (targetAyah) {
+          const matchedObj = ayahsNormalized.find(x => x.numberInSurah === targetAyah);
+          if (matchedObj) {
+            recordReadHistory(surahNumber, surahMeta.englishName, targetAyah, matchedObj.arabicText, matchedObj.translationText);
+          }
           setTimeout(() => {
             const targetEl = document.getElementById(`ayah-${targetAyah}`);
             if (targetEl) {
@@ -1634,6 +1702,14 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
       if (!ayah) return;
       stopAudio();
 
+      recordReadHistory(
+        state.currentSurahNumber,
+        state.surahStats.surahName,
+        ayah.numberInSurah,
+        ayah.arabicText,
+        ayah.translationText
+      );
+
       state.reciteContext = {
         ayahIndex,
         surahNumber: state.currentSurahNumber,
@@ -1898,7 +1974,15 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
     function openJournalForAyah(ayahIndex) {
       const ayah = state.currentAyahsData[ayahIndex];
       if (!ayah) return;
-      
+
+      recordReadHistory(
+        state.currentSurahNumber,
+        state.surahStats.surahName,
+        ayah.numberInSurah,
+        ayah.arabicText,
+        ayah.translationText
+      );
+
       document.getElementById('j-ref').value = formatSurahRef(state.surahStats.surahName, state.currentSurahNumber, ayah.numberInSurah, true);
       document.getElementById('j-arabic').value = ayah.arabicText;
       document.getElementById('j-keyword').value = '';
@@ -2021,6 +2105,16 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
      * ============================================================================
      */
     function playSingleAyah(index) {
+      const ayah = state.currentAyahsData[index];
+      if (ayah) {
+        recordReadHistory(
+          state.currentSurahNumber,
+          state.surahStats.surahName,
+          ayah.numberInSurah,
+          ayah.arabicText,
+          ayah.translationText
+        );
+      }
       stopAudio();
       state.isPlayingSurah = false;
       playAudioAtIndex(index);
@@ -2096,7 +2190,7 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
     }
 
     function copyAyahText(surahNum, ayahNum, arabic, translation) {
-      
+      recordReadHistory(surahNum, state.surahStats.surahName, ayahNum, arabic, translation);
       const formatted = `${formatSurahRef(state.surahStats.surahName, surahNum, ayahNum, true)}\n${arabic}\n"${translation}"`;
       copyToClipboard(formatted, `Ayat ${surahNum}:${ayahNum} berhasil disalin!`);
     }
@@ -2621,6 +2715,29 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
 
       document.getElementById('global-search-btn').addEventListener('click', executeGlobalSearch);
       document.getElementById('global-search-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') executeGlobalSearch(); });
+    
+    // Modal Bookmark & Riwayat Bacaan
+      const bkModal = document.getElementById('bookmark-modal');
+      document.getElementById('open-bookmark-btn')?.addEventListener('click', () => openBookmarkModal('bookmarks'));
+      document.getElementById('close-bookmark-modal')?.addEventListener('click', () => {
+        bkModal.classList.add('hidden');
+        bkModal.classList.remove('flex');
+      });
+      document.querySelectorAll('.bk-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchBookmarkTab(btn.dataset.bktab));
+      });
+      document.getElementById('resume-last-read-btn')?.addEventListener('click', () => {
+        if (state.readHistory.length > 0) {
+          const latest = state.readHistory[0];
+          selectSurah(latest.surahNum, latest.ayahNum);
+        }
+      });
+      document.getElementById('clear-history-btn')?.addEventListener('click', () => {
+        state.readHistory = [];
+        saveBookmarksAndHistory();
+        renderReadHistoryList();
+        showToast('Riwayat bacaan dibersihkan');
+      });
     }
 
     // === PWA SETUP ===
@@ -2758,6 +2875,198 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
       const installBtn = document.getElementById('btn-install-pwa');
       if (installBtn) installBtn.classList.add('hidden');
     });
+
+    /**
+     * ============================================================================
+     * FITUR BOOKMARK AYAT FAVORIT & RIWAYAT AYAT TERAKHIR DIBACA
+     * ============================================================================
+     */
+    function loadBookmarksAndHistoryFromStorage() {
+      try {
+        const bkRaw = localStorage.getItem('quranq_bookmarked_ayahs');
+        const histRaw = localStorage.getItem('quranq_read_history');
+        state.bookmarkedAyahs = bkRaw ? JSON.parse(bkRaw) : [];
+        state.readHistory = histRaw ? JSON.parse(histRaw) : [];
+      } catch (e) {
+        state.bookmarkedAyahs = [];
+        state.readHistory = [];
+      }
+      updateBookmarkAndHistoryUI();
+    }
+
+    function saveBookmarksAndHistory() {
+      localStorage.setItem('quranq_bookmarked_ayahs', JSON.stringify(state.bookmarkedAyahs));
+      localStorage.setItem('quranq_read_history', JSON.stringify(state.readHistory));
+      updateBookmarkAndHistoryUI();
+    }
+
+    function isBookmarkedAyah(surahNum, ayahNum) {
+      return state.bookmarkedAyahs.some(b => b.surahNum === surahNum && b.ayahNum === ayahNum);
+    }
+
+    function toggleBookmarkAyah(surahNum, ayahNum) {
+      const idx = state.bookmarkedAyahs.findIndex(b => b.surahNum === surahNum && b.ayahNum === ayahNum);
+      if (idx >= 0) {
+        state.bookmarkedAyahs.splice(idx, 1);
+        showToast(`Ayat ${surahNum}:${ayahNum} dihapus dari bookmark`);
+      } else {
+        const surahMeta = BUILTIN_SURAHS[surahNum - 1];
+        const ayahObj = state.currentAyahsData.find(a => a.numberInSurah === ayahNum);
+        state.bookmarkedAyahs.unshift({
+          surahNum,
+          surahName: surahMeta ? surahMeta.englishName : `Surah ${surahNum}`,
+          ayahNum,
+          arabicText: ayahObj ? ayahObj.arabicText : '',
+          translationText: ayahObj ? ayahObj.translationText : '',
+          savedAt: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+        });
+        showToast(`Ayat ${surahNum}:${ayahNum} disimpan ke bookmark!`);
+      }
+      saveBookmarksAndHistory();
+      loadSurah(surahNum, ayahNum);
+    }
+
+    function recordReadHistory(surahNum, surahName, ayahNum, arabicText = '', translationText = '') {
+      const item = {
+        surahNum,
+        surahName: surahName || (BUILTIN_SURAHS[surahNum - 1]?.englishName || `Surah ${surahNum}`),
+        ayahNum,
+        arabicText,
+        translationText,
+        readAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      state.readHistory = state.readHistory.filter(h => !(h.surahNum === surahNum && h.ayahNum === ayahNum));
+      state.readHistory.unshift(item);
+      if (state.readHistory.length > 15) {
+        state.readHistory = state.readHistory.slice(0, 15);
+      }
+      saveBookmarksAndHistory();
+    }
+
+    function updateBookmarkAndHistoryUI() {
+      const bkCount = state.bookmarkedAyahs.length;
+      const histCount = state.readHistory.length;
+
+      const bkBadge = document.getElementById('bookmark-count-badge');
+      const bkTabCount = document.getElementById('bk-tab-count');
+      const histTabCount = document.getElementById('hist-tab-count');
+
+      if (bkBadge) {
+        bkBadge.textContent = bkCount;
+        bkBadge.classList.toggle('hidden', bkCount === 0);
+      }
+      if (bkTabCount) bkTabCount.textContent = bkCount;
+      if (histTabCount) histTabCount.textContent = histCount;
+
+      const banner = document.getElementById('last-read-banner');
+      const label = document.getElementById('last-read-label');
+      if (banner && label) {
+        if (histCount > 0) {
+          const latest = state.readHistory[0];
+          label.textContent = `${formatSurahRef(latest.surahName, latest.surahNum, latest.ayahNum, false)} (${latest.readAt})`;
+          banner.classList.remove('hidden');
+          banner.classList.add('flex');
+        } else {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }
+      }
+    }
+
+    function openBookmarkModal(tab = 'bookmarks') {
+      const modal = document.getElementById('bookmark-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      switchBookmarkTab(tab);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchBookmarkTab(tab) {
+      document.querySelectorAll('.bk-tab-btn').forEach(b => {
+        const active = b.dataset.bktab === tab;
+        b.classList.toggle('active', active);
+        b.classList.toggle('border-goldLux-500', active);
+        b.classList.toggle('text-emeraldLux-900', active);
+        b.classList.toggle('dark:text-goldLux-400', active);
+        b.classList.toggle('border-transparent', !active);
+        b.classList.toggle('text-slate-500', !active);
+      });
+
+      document.getElementById('bk-view-bookmarks').classList.toggle('hidden', tab !== 'bookmarks');
+      document.getElementById('bk-view-history').classList.toggle('hidden', tab !== 'history');
+      document.getElementById('clear-history-btn')?.classList.toggle('hidden', tab !== 'history');
+
+      if (tab === 'bookmarks') renderBookmarksList();
+      else renderReadHistoryList();
+    }
+
+    function renderBookmarksList() {
+      const container = document.getElementById('bk-view-bookmarks');
+      if (!container) return;
+
+      if (state.bookmarkedAyahs.length === 0) {
+        container.innerHTML = `<div class="p-10 text-center text-xs text-slate-400">Belum ada ayat favorit. Klik ikon penanda pada kartu ayat mana pun untuk menyimpannya.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.bookmarkedAyahs.map(b => `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-lg bg-emeraldLux-900 text-goldLux-400 font-bold">
+                ${formatSurahRef(b.surahName, b.surahNum, b.ayahNum, false)}
+              </span>
+              <span class="text-[11px] text-slate-400 ml-2">${escapeHtml(b.savedAt || '')}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="jumpFromBookmarkModal(${b.surahNum}, ${b.ayahNum})" class="text-xs font-semibold text-goldLux-600 dark:text-goldLux-400 hover:underline flex items-center gap-1">
+                <span>Buka Ayat</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" onclick="toggleBookmarkAyah(${b.surahNum}, ${b.ayahNum}); renderBookmarksList();" class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition" title="Hapus Bookmark">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          ${b.arabicText ? `<p dir="rtl" class="font-arabic text-2xl text-right text-slate-900 dark:text-white leading-loose">${escapeHtml(b.arabicText)}</p>` : ''}
+          ${b.translationText ? `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(b.translationText)}</p>` : ''}
+        </div>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderReadHistoryList() {
+      const container = document.getElementById('bk-view-history');
+      if (!container) return;
+
+      if (state.readHistory.length === 0) {
+        container.innerHTML = `<div class="p-10 text-center text-xs text-slate-400">Belum ada riwayat ayat terakhir dibaca.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.readHistory.map(h => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-3 text-xs">
+          <div class="min-w-0">
+            <div class="font-bold text-emeraldLux-900 dark:text-goldLux-400">
+              ${formatSurahRef(h.surahName, h.surahNum, h.ayahNum, true)}
+            </div>
+            <div class="text-[11px] text-slate-400">Dibuka pukul ${escapeHtml(h.readAt)}</div>
+            ${h.translationText ? `<p class="text-[11px] text-slate-600 dark:text-slate-300 truncate mt-0.5">${escapeHtml(h.translationText)}</p>` : ''}
+          </div>
+          <button type="button" onclick="jumpFromBookmarkModal(${h.surahNum}, ${h.ayahNum})" class="px-3 py-1.5 rounded-xl bg-emeraldLux-900 hover:bg-emeraldLux-800 text-goldLux-400 font-semibold text-[11px] shrink-0 transition">
+            Buka
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function jumpFromBookmarkModal(surahNum, ayahNum) {
+      const modal = document.getElementById('bookmark-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      selectSurah(surahNum, ayahNum);
+    }
 
     initQuranPWA();
   </script>
