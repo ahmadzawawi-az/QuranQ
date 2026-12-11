@@ -3069,6 +3069,12 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
     }
 
     initQuranPWA();
+
+    function formatSimpleMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-emeraldLux-900 dark:text-goldLux-400">$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>');
+    }
   </script>
 </body>
 </html>
