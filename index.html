@@ -503,7 +503,7 @@
          * AL-QUR'AN DATA & ANALYTICS EXPLORER - RESILIENT CORE ENGINE
          * ============================================================================
          */
-
+        const GAS_PROXY_URL = "https://script.google.com/macros/s/AKfycbw6Be8I6csaJOJfhSsviDqnNnUI2psjUUTebCL2nFaAlHpfLrXMeyUe_cv2AVW_iv45/exec";
         const state = {
             surahs: [],
             currentSurahNumber: 1,
@@ -1287,34 +1287,17 @@ Surah: QS. ${ctx.surahName} (${ctx.surahNumber}:${ctx.ayahNum})
 Teks Ayat Lengkap: "${ctx.ayahText}"
 Terjemahan Ayat: "${ctx.ayahTranslation}"`;
 
-                const apiKey = "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-                const payload = {
-                    contents: [{ parts: [{ text: prompt }] }],
-                    systemInstruction: { parts: [{ text: systemInstruction }] }
-                };
-
-                let responseData = null;
-                const delays = [1000, 2000, 4000];
-                for (let attempt = 0; attempt <= delays.length; attempt++) {
-                    const res = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (res.ok) {
-                        responseData = await res.json();
-                        break;
-                    }
-                    if (attempt < delays.length) {
-                        await new Promise(r => setTimeout(r, delays[attempt]));
-                    } else {
-                        throw new Error('Gagal menghubungi AI Nahwu & Sharaf');
-                    }
-                }
-
-                const text = responseData?.candidates?.[0]?.content?.parts?.[0]?.text || 'Analisis tidak tersedia.';
+                const res = await fetch(GAS_PROXY_URL, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                  body: JSON.stringify({
+                    prompt: `${systemInstruction}\n\n${prompt}`,
+                    model: 'gemini-2.5-flash'
+                  })
+                });
+                const responseData = await res.json();
+                if (responseData.error) throw new Error(responseData.error);
+                const text = responseData.answer || 'Analisis tidak tersedia.';
                 const formattedHTML = `<div class="whitespace-pre-line text-slate-800 dark:text-slate-100 leading-relaxed">${formatSimpleMarkdown(text)}</div>`;
                 state.nahwuCache[cacheKey] = formattedHTML;
                 container.innerHTML = formattedHTML;
@@ -1746,34 +1729,17 @@ Gunakan data eksak tersebut sebagai rujukan utama agar hitungan jumlah kata, sur
 Data Komputasi Eksak dari Mesin Indeks Al-Qur'an (6.236 Ayat):
 ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filter regex khusus yang terpicu; silakan jawab berdasarkan pengetahuan Ulumul Qur\'an dan data mushaf Uthmani yang akurat.'}`;
 
-                const apiKey = "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-                const payload = {
-                    contents: [{ parts: [{ text: promptWithContext }] }],
-                    systemInstruction: { parts: [{ text: systemInstruction }] }
-                };
-
-                let responseData = null;
-                const delays = [1000, 2000, 4000];
-                for (let attempt = 0; attempt <= delays.length; attempt++) {
-                    const res = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (res.ok) {
-                        responseData = await res.json();
-                        break;
-                    }
-                    if (attempt < delays.length) {
-                        await new Promise(r => setTimeout(r, delays[attempt]));
-                    } else {
-                        throw new Error('Gagal menghubungi layanan AI');
-                    }
-                }
-
-                const aiText = responseData?.candidates?.[0]?.content?.parts?.[0]?.text || 'Maaf, tidak dapat menghasilkan jawaban saat ini.';
+                const res = await fetch(GAS_PROXY_URL, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                  body: JSON.stringify({
+                    prompt: `${systemInstruction}\n\n${promptWithContext}`,
+                    model: 'gemini-2.5-flash'
+                  })
+                });
+                const responseData = await res.json();
+                if (responseData.error) throw new Error(responseData.error);
+                const aiText = responseData.answer || 'Maaf, tidak dapat menghasilkan jawaban saat ini.';
 
                 document.getElementById(loadingId)?.remove();
 
@@ -1820,7 +1786,7 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
 
             } catch (err) {
                 document.getElementById(loadingId)?.remove();
-                showToast('Terjadi kesalahan saat memproses pertanyaan AI', 'error');
+                showToast('AI Error: ' + err.message, 'error');
             } finally {
                 submitBtn.disabled = false;
             }
