@@ -1715,16 +1715,19 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
           reader.readAsDataURL(audioBlob);
         });
 
-        const prompt = `Dengarkan rekaman suara bacaan Al-Qur'an pengguna berikut ini.
-Teks ayat yang seharusnya dibaca:
-QS. ${state.reciteContext.surahName} (${state.reciteContext.surahNumber}:${state.reciteContext.ayahNum}):
-"${state.reciteContext.arabicText}"
-
-Tugas Anda sebagai guru tahsin/tajwid:
-1. Evaluasi apakah semua kata dan harakatnya sudah sesuai dengan teks ayat di atas (apakah ada kata terlewat, tertukar, atau salah harakat).
-2. Evaluasi penerapan hukum tajwid (panjang mad, dengung ghunnah, qalqalah, tafkhim/tarqiq, serta makhraj huruf).
-3. Berikan apresiasi yang memotivasi, lalu sebutkan poin koreksi secaratarqiq, serta makhraj huruf).
-3. Berikan apresiasi yang memotivasi, lalu sebutkan poin koreksi secara spesifik, sopan, dan ringkas dalam Bahasa Indonesia agar mudah dibacakan dengan suara.`;
+        const prompt = `Anda adalah Penguji Tahsin & Qira'at bersanad yang SANGAT TELITI dan KRITIS. Dengarkan rekaman audio bacaan pengguna berikut ini secara fonetik murni tanpa mengasumsikan bacaannya benar.
+        
+        Teks mushaf standar yang seharusnya dibaca:
+        QS. ${state.reciteContext.surahName} (${state.reciteContext.surahNumber}:${state.reciteContext.ayahNum}):
+        "${state.reciteContext.arabicText}"
+        
+        Lakukan audit ketat dengan langkah wajib berikut:
+        1. **Transkripsi Fonetik Apa Adanya**: Dengarkan setiap huruf yang diucapkan pembicara. Jangan otomatis mengoreksi sendiri di kepala Anda. Jika pembicara mengucapkan huruf yang salah makhraj (misalnya الْحَمْدُ dengan Ha pedas ح malah terdengar seperti هـ 'Alhamdu/Alhemdu', atau ع terdengar seperti أ, atau ص terdengar seperti س, atau ق terdengar seperti ك), CATAT sebagai KESALAHAN FATAL (Lahn Jali) karena mengubah huruf dan makna!
+        2. **Audit Harakat & Panjang Mad**: Periksa apakah ada harakat fathah/kasrah/dhammah/sukun yang tertukar, atau mad yang dipendekkan/dipanjangkan tidak semestinya.
+        3. **Audit Tajwid**: Periksa ghunnah, qalqalah, idgham, ikhfa, dan tafkhim/tarqiq.
+        4. **Format Jawaban (Langsung & Tegas dalam Bahasa Indonesia)**:
+           - Jika ada kesalahan huruf/makhraj atau harakat sekecil apa pun: Awali dengan **"Perlu Perbaikan (Ditemukan Kesalahan Makhraj/Bacaan):"** lalu sebutkan kata yang salah, bunyi yang terdengar, dan cara membetulkan makhrajnya secara spesifik.
+           - Hanya nyatakan **"Bacaan Sudah Tepat"** apabila makhraj setiap huruf, harakat, dan panjang mad benar-benar bersih tanpa cacat.`;
 
         const res = await fetch(GAS_PROXY_URL, {
           method: 'POST',
