@@ -1599,7 +1599,7 @@
 4. **Catatan Tajwid Kontekstual**: Hukum tajwid yang terjadi pada kata tersebut.`;
 
         const prompt = `Bedah kata ke-${ctx.wordPos}: "${ctx.arabicWord}"
-Surah: QS. ${ctx.surahName} (${ctx.surahNumber}:${ctx.ayahNum})
+${formatSurahRef(ctx.surahName, ctx.surahNumber, ctx.ayahNum, true)}
 Teks Ayat Lengkap: "${ctx.ayahText}"
 Terjemahan Ayat: "${ctx.ayahTranslation}"`;
 
@@ -1644,7 +1644,7 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
         audioUrl: ayah.audioUrl
       };
 
-      document.getElementById('recite-modal-subtitle').textContent = `QS. ${state.reciteContext.surahName} (${state.reciteContext.surahNumber}:${state.reciteContext.ayahNum})`;
+      document.getElementById('recite-modal-subtitle').textContent = formatSurahRef(state.reciteContext.surahName, state.reciteContext.surahNumber, state.reciteContext.ayahNum, true);
       document.getElementById('recite-target-arabic').textContent = ayah.arabicText;
       document.getElementById('recite-target-trans').textContent = ayah.translationText;
       document.getElementById('recite-result-container').classList.add('hidden');
@@ -1718,7 +1718,7 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
         const prompt = `Anda adalah Penguji Tahsin & Qira'at bersanad yang SANGAT TELITI dan KRITIS. Dengarkan rekaman audio bacaan pengguna berikut ini secara fonetik murni tanpa mengasumsikan bacaannya benar.
         
         Teks mushaf standar yang seharusnya dibaca:
-        QS. ${state.reciteContext.surahName} (${state.reciteContext.surahNumber}:${state.reciteContext.ayahNum}):
+        ${formatSurahRef(state.reciteContext.surahName, state.reciteContext.surahNumber, state.reciteContext.ayahNum, true)}:
         "${state.reciteContext.arabicText}"
         
         Lakukan audit ketat dengan langkah wajib berikut:
@@ -1784,6 +1784,10 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
     }
 
     async function speakIndonesianFeedback(text) {
+      const cleanText = text
+        .replace(/\bQS\.?\s*/gi, "Qur'an Surat ")
+        .replace(/[*#_`]/g, '')
+        .trim();
       const btn = document.getElementById('btn-speak-correction');
       const originalBtnHTML = btn ? btn.innerHTML : '';
 
@@ -1800,9 +1804,6 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
       }
 
       try {
-        // Biarkan tulisan Arab tetap utuh agar narator pria AI melafalkannya dengan makhraj Arab yang fasih
-        const cleanText = text.replace(/[*#_`]/g, '').trim();
-
         const res = await fetch(GAS_PROXY_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1897,7 +1898,8 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
     function openJournalForAyah(ayahIndex) {
       const ayah = state.currentAyahsData[ayahIndex];
       if (!ayah) return;
-      document.getElementById('j-ref').value = `QS. ${state.surahStats.surahName} (${state.currentSurahNumber}:${ayah.numberInSurah})`;
+      
+      document.getElementById('j-ref').value = formatSurahRef(state.surahStats.surahName, state.currentSurahNumber, ayah.numberInSurah, true);
       document.getElementById('j-arabic').value = ayah.arabicText;
       document.getElementById('j-keyword').value = '';
       document.getElementById('j-linguistic').value = '';
@@ -1912,7 +1914,7 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
       document.getElementById('word-modal').classList.add('hidden');
       document.getElementById('word-modal').classList.remove('flex');
 
-      document.getElementById('j-ref').value = `QS. ${ctx.surahName} (${ctx.surahNumber}:${ctx.ayahNum})`;
+      document.getElementById('j-ref').value = formatSurahRef(ctx.surahName, ctx.surahNumber, ctx.ayahNum, true);
       document.getElementById('j-keyword').value = `${ctx.arabicWord} (${ctx.translit}) — ${ctx.translation}`;
       document.getElementById('j-arabic').value = ctx.ayahText;
       document.getElementById('j-linguistic').value = `Kata: ${ctx.arabicWord} (${ctx.translation})\nCatatan Tajwid/Nahwu/Sharaf: `;
@@ -2094,7 +2096,8 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
     }
 
     function copyAyahText(surahNum, ayahNum, arabic, translation) {
-      const formatted = `QS. ${state.surahStats.surahName} (${surahNum}:${ayahNum})\n${arabic}\n"${translation}"`;
+      
+      const formatted = `${formatSurahRef(state.surahStats.surahName, surahNum, ayahNum, true)}\n${arabic}\n"${translation}"`;
       copyToClipboard(formatted, `Ayat ${surahNum}:${ayahNum} berhasil disalin!`);
     }
 
@@ -2244,7 +2247,8 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
             type: 'SURAH_WITHOUT_LETTER',
             letter: `${letterObj.char} (${letterObj.name})`,
             count: matchingSurahs.length,
-            surahs: matchingSurahs.map(s => `QS. ${s.englishName} (${s.number}) [${s.revelationType}, ${s.numberOfAyahs} ayat]`)
+            
+            surahs: matchingSurahs.map(s => `${formatSurahRef(s.englishName, s.number, null, true)} [${s.revelationType}, ${s.numberOfAyahs} ayat]`)
           });
         }
       }
@@ -2273,17 +2277,19 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
               if (!isMatch) allMatch = false;
               if (isMatch && sampleAyahs.length < 25) {
                 sampleAyahs.push({
-                  ref: `${s.englishName} (${s.number}:${a.numberInSurah})`,
+                  formatSurahRef(s.englishName, s.number, a.numberInSurah, false),
                   surahNum: s.number,
                   ayahNum: a.numberInSurah,
                   text: a.text
                 });
               }
+              
               if (idx === s.ayahs.length - 1 && isMatch) {
-                surahsLastAyahMatch.push(`QS. ${s.englishName} (${s.number})`);
-              }
+                surahsLastAyahMatch.push(formatSurahRef(s.englishName, s.number, null, true));
+              } 
             });
-            if (allMatch) surahsAllAyahsMatch.push(`QS. ${s.englishName} (${s.number})`);
+           
+            if (allMatch) surahsAllAyahsMatch.push(formatSurahRef(s.englishName, s.number, null, true));
           });
 
           findings.push({
@@ -2325,7 +2331,7 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
               if (matches.length > 0) {
                 arabicWordOccurrences += matches.length;
                 arabicRefs.push({
-                  ref: `QS. ${s.englishName} (${s.number}:${a.numberInSurah})`,
+                  formatSurahRef(s.englishName, s.number, a.numberInSurah, true),
                   surahNum: s.number,
                   ayahNum: a.numberInSurah,
                   matchedTokens: matches.join(', '),
@@ -2339,7 +2345,7 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
               if (found && found.length > 0) {
                 translationWordOccurrences += found.length;
                 translationRefs.push({
-                  ref: `QS. ${s.englishName} (${s.number}:${a.numberInSurah})`,
+                  formatSurahRef(s.englishName, s.number, a.numberInSurah, true),
                   surahNum: s.number,
                   ayahNum: a.numberInSurah,
                   translation: a.translation
@@ -2551,7 +2557,7 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 hover:border-goldLux-500 transition space-y-2">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-0.5 rounded-lg bg-emeraldLux-900 text-goldLux-400 text-xs font-bold">
-              QS. ${item.surah.englishName} (${item.surah.number}:${item.ayah.numberInSurah})
+              ${formatSurahRef(item.surah.englishName, item.surah.number, item.ayah.numberInSurah, false)}
             </span>
             <button type="button" onclick="jumpFromModalToAyah(${item.surah.number}, ${item.ayah.numberInSurah})" class="text-xs font-semibold text-goldLux-600 dark:text-goldLux-400 hover:underline flex items-center gap-1">
               <span>Buka Ayat</span>
@@ -2853,6 +2859,13 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
         if (installBtn) installBtn.classList.add('hidden');
       }
       deferredPrompt = null;
+    }
+
+    function formatSurahRef(surahName, surahNum, ayahNum = null, useFullPrefix = false) {
+      const prefix = useFullPrefix ? "Qur'an Surat" : "Surat";
+      return ayahNum !== null
+        ? `${prefix} ${surahName} (${surahNum}:${ayahNum})`
+        : `${prefix} ${surahName} (${surahNum})`;
     }
 
     window.addEventListener('appinstalled', () => {
