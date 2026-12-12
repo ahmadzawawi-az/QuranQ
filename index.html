@@ -800,6 +800,10 @@
       <i data-lucide="notebook-pen" class="w-4 h-4"></i>
       <span>Jurnal</span>
     </button>
+    <button id="mobile-nav-about" type="button" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
+      <i data-lucide="info" class="w-4 h-4"></i>
+      <span>About</span>
+    </button>
     <button id="mobile-nav-top" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
       <i data-lucide="arrow-up-circle" class="w-4 h-4"></i>
       <span>Atas</span>
@@ -3294,6 +3298,12 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
         saveBookmarksAndHistory();
         renderReadHistoryList();
         showToast('Riwayat bacaan dibersihkan');
+      });
+      document.getElementById('mobile-nav-about')?.addEventListener('click', () => {
+        aiModal.classList.remove('hidden');
+        aiModal.classList.add('flex');
+        switchAiModalTab('about');
+        if (window.lucide) lucide.createIcons();
       });
     }
 
