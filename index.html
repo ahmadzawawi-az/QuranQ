@@ -237,7 +237,7 @@
           </div>
         </div>
 
-        <!-- Kontrol Pemutar Audio Surah, Dropdown Qori & Salin Data -->
+        <!-- Kontrol Pemutar Audio Surah, Dropdown Qori, Ulang Ayat & Salin Data -->
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-3 mt-4 pt-3 border-t border-white/10">
           <div class="flex flex-wrap items-center gap-2">
             <button id="play-surah-btn" class="px-4 py-2 rounded-xl bg-goldLux-500 hover:bg-goldLux-400 text-emeraldLux-950 font-semibold text-xs flex items-center gap-2 shadow transition">
@@ -248,6 +248,27 @@
               <i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i>
               <span>Berhenti</span>
             </button>
+
+            <div class="flex items-center gap-1.5 bg-black/25 border border-white/15 rounded-xl px-2.5 py-1.5">
+              <i data-lucide="headphones" class="w-3.5 h-3.5 text-goldLux-400 shrink-0"></i>
+              <label for="qori-select" class="text-[11px] text-emerald-100/90 hidden sm:inline">Qori:</label>
+              <select id="qori-select" class="bg-emeraldLux-950/90 text-goldLux-400 text-xs font-semibold rounded-lg px-2 py-0.5 border border-goldLux-500/30 focus:outline-none">
+                <option value="Alafasy_128kbps">1. Alafasy</option>
+                <option value="Ghamadi_40kbps">2. Alghamidy</option>
+                <option value="Abdullah_Basfar_192kbps">3. Ali Basfar</option>
+                <option value="Hudhaify_128kbps">4. Hudzaifi</option>
+                <option value="Abdullah_Matroud_128kbps" selected>5. Abdullah Almatrud</option>
+                <option value="Abdurrahmaan_As-Sudais_192kbps">6. Abdurrahman Assudais</option>
+                <option value="Saood_bin_Ibraaheem_Ash-Shuraym_128kbps">7. Suud Assuraim</option>
+                <option value="Abu_Bakr_Ash-Shaatree_128kbps">8. Abu Bakar Syatiri</option>
+                <option value="Hani_Rifai_192kbps">9. Hani Rifai</option>
+                <option value="Husary_128kbps">10. Alkhusari</option>
+                <option value="MaherAlMuaiqly128kbps">11. Maher Almu'aiqily</option>
+                <option value="Muhammad_Ayyoub_128kbps">12. Muhammad Ayub</option>
+                <option value="Yasser_Ad-Dussary_128kbps">13. Yasir Addosary</option>
+                <option value="Minshawy_Murattal_128kbps">14. Alminsyawi</option>
+              </select>
+            </div>
 
             <div class="flex items-center gap-1.5 bg-black/25 border border-white/15 rounded-xl px-2.5 py-1.5">
               <i data-lucide="repeat-1" class="w-3.5 h-3.5 text-goldLux-400 shrink-0"></i>
@@ -767,7 +788,7 @@
       arabicFontSize: 34,
       selectedQori: 'Abdullah_Matroud_128kbps',
       isPlayingSurah: false,
-      repeatMode: '1', // '1' | '3' | '5' | 'infinite'
+      repeatMode: '1',
       currentAyahRepeatCount: 0,
       currentPlayingAyahIndex: 0,
       audioQueue: [],
@@ -1195,6 +1216,52 @@
         ayahNum: ayah.numberInSurah,
         url: buildEveryAyahAudioUrl(state.currentSurahNumber, ayah.numberInSurah)
       }));
+    }
+
+    function initRepeatSelection() {
+      try {
+        const savedRepeat = localStorage.getItem('quranq_repeat_mode');
+        if (savedRepeat && ['1', '3', '5', 'infinite'].includes(savedRepeat)) {
+          state.repeatMode = savedRepeat;
+        }
+      } catch (e) {}
+
+      const selectEl = document.getElementById('repeat-mode-select');
+      if (selectEl) {
+        selectEl.value = state.repeatMode;
+        selectEl.addEventListener('change', (e) => {
+          const val = e.target.value;
+          if (!['1', '3', '5', 'infinite'].includes(val)) return;
+          state.repeatMode = val;
+          state.currentAyahRepeatCount = 0;
+          try {
+            localStorage.setItem('quranq_repeat_mode', val);
+          } catch (err) {}
+          updateRepeatProgressBadge();
+
+          const labelMap = {
+            '1': 'Sekali jalan',
+            '3': '3 kali per ayat',
+            '5': '5 kali per ayat',
+            'infinite': 'Terus-menerus per ayat'
+          };
+          showToast(`Mode ulangi ayat: ${labelMap[val]}`);
+        });
+      }
+      updateRepeatProgressBadge();
+    }
+
+    function updateRepeatProgressBadge(activePutaran = 0, targetPutaran = 0) {
+      const badge = document.getElementById('repeat-progress-badge');
+      if (!badge) return;
+
+      if (activePutaran > 0 && state.repeatMode !== '1') {
+        badge.textContent = targetPutaran > 0 ? `${activePutaran}/${targetPutaran}x` : `${activePutaran}x`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.textContent = '';
+        badge.classList.add('hidden');
+      }
     }
 
     function renderSurahList() {
@@ -1888,8 +1955,8 @@ Lakukan audit ketat dengan langkah wajib berikut:
 2. **Audit Harakat & Panjang Mad**: Periksa apakah ada harakat fathah/kasrah/dhammah/sukun yang tertukar, atau mad yang dipendekkan/dipanjangkan tidak semestinya.
 3. **Audit Tajwid**: Periksa ghunnah, qalqalah, idgham, ikhfa, dan tafkhim/tarqiq.
 4. **Format Jawaban (Langsung & Tegas dalam Bahasa Indonesia, tanpa tag HTML)**:
-   - Jika ada kesalahan huruf/makhraj atau harakat sekecil apa pun: Awali dengan **"Perlu Perbaikan (Ditemukan Kesalahan Makhraj/Bacaan):"** lalu sebutkan kata yang salah, bunyi yang terdengar, dan cara membetulkan makhrajnya secara spesifik.
-   - Hanya nyatakan **"Bacaan Sudah Tepat"** apabila makhraj setiap huruf, harakat, dan panjang mad benar-benar bersih tanpa cacat.`;
+  - Jika ada kesalahan huruf/makhraj atau harakat sekecil apa pun: Awali dengan **"Perlu Perbaikan (Ditemukan Kesalahan Makhraj/Bacaan):"** lalu sebutkan kata yang salah, bunyi yang terdengar, dan cara membetulkan makhrajnya secara spesifik.
+  - Hanya nyatakan **"Bacaan Sudah Tepat"** apabila makhraj setiap huruf, harakat, dan panjang mad benar-benar bersih tanpa cacat.`;
 
         const res = await fetch(GAS_PROXY_URL, {
           method: 'POST',
@@ -2194,7 +2261,7 @@ Lakukan audit ketat dengan langkah wajib berikut:
       }
       stopAudio();
       state.isPlayingSurah = false;
-      playAudioAtIndex(index);
+      playAudioAtIndex(index, 1);
     }
 
     function playFullSurah() {
@@ -2202,10 +2269,10 @@ Lakukan audit ketat dengan langkah wajib berikut:
       stopAudio();
       state.isPlayingSurah = true;
       document.getElementById('stop-audio-btn').classList.remove('hidden');
-      playAudioAtIndex(0);
+      playAudioAtIndex(0, 1);
     }
 
-    function playAudioAtIndex(index) {
+    function playAudioAtIndex(index, repeatAttempt = 1) {
       if (index >= state.audioQueue.length) {
         stopAudio();
         return;
@@ -2214,6 +2281,11 @@ Lakukan audit ketat dengan langkah wajib berikut:
       if (!item || !item.url) return;
 
       state.currentPlayingAyahIndex = index;
+      state.currentAyahRepeatCount = repeatAttempt;
+
+      const targetRepeat = state.repeatMode === '3' ? 3 : (state.repeatMode === '5' ? 5 : 0);
+      updateRepeatProgressBadge(repeatAttempt, targetRepeat);
+
       const player = document.getElementById('quran-audio-player');
       player.src = item.url;
       player.play().catch(() => showToast('Gagal memutar audio murottal', 'error'));
@@ -2221,8 +2293,12 @@ Lakukan audit ketat dengan langkah wajib berikut:
       document.getElementById('stop-audio-btn').classList.remove('hidden');
 
       player.onended = () => {
-        if (state.isPlayingSurah) {
-          playAudioAtIndex(index + 1);
+        if (state.repeatMode === 'infinite') {
+          playAudioAtIndex(state.currentPlayingAyahIndex, repeatAttempt + 1);
+        } else if (targetRepeat > 0 && repeatAttempt < targetRepeat) {
+          playAudioAtIndex(state.currentPlayingAyahIndex, repeatAttempt + 1);
+        } else if (state.isPlayingSurah) {
+          playAudioAtIndex(index + 1, 1);
         } else {
           stopAudio();
         }
@@ -2234,6 +2310,8 @@ Lakukan audit ketat dengan langkah wajib berikut:
       player.pause();
       player.currentTime = 0;
       state.isPlayingSurah = false;
+      state.currentAyahRepeatCount = 0;
+      updateRepeatProgressBadge();
       document.getElementById('stop-audio-btn').classList.add('hidden');
       clearAyahHighlights();
     }
@@ -2951,6 +3029,10 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
 
       const jumpToAyah = () => {
         const val = parseInt(document.getElementById('jump-ayah-input').value, 10);
+        if (Number.isNaN(val) || val < 1) {
+          showToast('Masukkan nomor ayat yang valid', 'error');
+          return;
+        }
         const el = document.getElementById(`ayah-${val}`);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -3220,96 +3302,6 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
       deferredPrompt = null;
     }
 
-    function initRepeatSelection() {
-      try {
-        const savedRepeat = localStorage.getItem('quranq_repeat_mode');
-        if (savedRepeat && ['1', '3', '5', 'infinite'].includes(savedRepeat)) {
-          state.repeatMode = savedRepeat;
-        }
-      } catch (e) {}
-
-      const selectEl = document.getElementById('repeat-mode-select');
-      if (selectEl) {
-        selectEl.value = state.repeatMode;
-        selectEl.addEventListener('change', (e) => {
-          const val = e.target.value;
-          if (!['1', '3', '5', 'infinite'].includes(val)) return;
-          state.repeatMode = val;
-          state.currentAyahRepeatCount = 0;
-          try {
-            localStorage.setItem('quranq_repeat_mode', val);
-          } catch (err) {}
-          updateRepeatProgressBadge();
-
-          const labelMap = {
-            '1': 'Sekali jalan',
-            '3': '3 kali per ayat',
-            '5': '5 kali per ayat',
-            'infinite': 'Terus-menerus per ayat'
-          };
-          showToast(`Mode ulangi ayat: ${labelMap[val]}`);
-        });
-      }
-      updateRepeatProgressBadge();
-    }
-
-    function updateRepeatProgressBadge(activePutaran = 0, targetPutaran = 0) {
-      const badge = document.getElementById('repeat-progress-badge');
-      if (!badge) return;
-
-      if (activePutaran > 0 && state.repeatMode !== '1') {
-        badge.textContent = targetPutaran > 0 ? `${activePutaran}/${targetPutaran}x` : `${activePutaran}x`;
-        badge.classList.remove('hidden');
-      } else {
-        badge.textContent = '';
-        badge.classList.add('hidden');
-      }
-    }
-
-    function playAudioAtIndex(index, repeatAttempt = 1) {
-      if (index >= state.audioQueue.length) {
-        stopAudio();
-        return;
-      }
-      const item = state.audioQueue[index];
-      if (!item || !item.url) return;
-
-      state.currentPlayingAyahIndex = index;
-      state.currentAyahRepeatCount = repeatAttempt;
-
-      const targetRepeat = state.repeatMode === '3' ? 3 : (state.repeatMode === '5' ? 5 : 0);
-      updateRepeatProgressBadge(repeatAttempt, targetRepeat);
-
-      const player = document.getElementById('quran-audio-player');
-      player.src = item.url;
-      player.play().catch(() => showToast('Gagal memutar audio murottal', 'error'));
-      highlightPlayingAyah(item.ayahNum);
-      document.getElementById('stop-audio-btn').classList.remove('hidden');
-
-      player.onended = () => {
-        if (state.repeatMode === 'infinite') {
-          playAudioAtIndex(state.currentPlayingAyahIndex, repeatAttempt + 1);
-        } else if (targetRepeat > 0 && repeatAttempt < targetRepeat) {
-          playAudioAtIndex(state.currentPlayingAyahIndex, repeatAttempt + 1);
-        } else if (state.isPlayingSurah) {
-          playAudioAtIndex(index + 1, 1);
-        } else {
-          stopAudio();
-        }
-      };
-    }
-
-    function stopAudio() {
-      const player = document.getElementById('quran-audio-player');
-      player.pause();
-      player.currentTime = 0;
-      state.isPlayingSurah = false;
-      state.currentAyahRepeatCount = 0;
-      updateRepeatProgressBadge();
-      document.getElementById('stop-audio-btn').classList.add('hidden');
-      clearAyahHighlights();
-    }
-
     window.addEventListener('appinstalled', () => {
       const installBtn = document.getElementById('btn-install-pwa');
       if (installBtn) installBtn.classList.add('hidden');
@@ -3319,6 +3311,7 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
       if (window.lucide) lucide.createIcons();
       initTheme();
       initQoriSelection();
+      initRepeatSelection();
       loadJournalFromStorage();
       loadBookmarksAndHistoryFromStorage();
       renderSifatEncyclopediaHTML('sifat-guide-body');
@@ -3327,7 +3320,6 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
       state.surahs = BUILTIN_SURAHS;
       renderSurahList();
       loadSurah(1);
-      initRepeatSelection();
     });
 
     initQuranPWA();
