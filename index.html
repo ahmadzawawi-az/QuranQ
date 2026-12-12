@@ -1740,6 +1740,7 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
 
       if (!state.isRecording) {
         try {
+          stopNarratorSpeech();
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
           state.recordedChunks = [];
           const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/ogg';
@@ -1860,18 +1861,13 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
     }
 
     async function speakIndonesianFeedback(text) {
-      const cleanText = text
-        .replace(/\bQS\.?\s*/gi, "Qur'an Surat ")
-        .replace(/[*#_`]/g, '')
-        .trim();
+      const spokenText = cleanAiResponseText(text);
+      if (!spokenText) return;
+
       const btn = document.getElementById('btn-speak-correction');
       const originalBtnHTML = btn ? btn.innerHTML : '';
 
-      if (activeNarratorAudio) {
-        activeNarratorAudio.pause();
-        activeNarratorAudio = null;
-      }
-      window.speechSynthesis?.cancel();
+      stopNarratorSpeech();
 
       if (btn) {
         btn.disabled = true;
@@ -1880,32 +1876,40 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
       }
 
       try {
-        const res = await fetch(GAS_PROXY_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'tts',
-            voiceName: 'Charon', // Narator pria berwibawa & fasih pelafalan Arab
-            text: cleanText
-          })
-        });
+        let data = null;
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          const res = await fetch(GAS_PROXY_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'tts',
+              voiceName: 'Charon',
+              text: spokenText
+            })
+          });
+          data = await res.json();
+          if (!data.error && data.audioBase64) break;
+          if (attempt < 2) await new Promise(r => setTimeout(r, 1500));
+        }
 
-        const data = await res.json();
-        if (data.error) throw new Error(data.error);
+        if (!data || data.error || !data.audioBase64) {
+          throw new Error(data?.error || 'Audio TTS tidak tersedia');
+        }
 
         const audioUrl = data.mimeType && data.mimeType.includes('wav')
           ? `data:${data.mimeType};base64,${data.audioBase64}`
           : pcmBase64ToWavUrl(data.audioBase64, 24000);
 
+        stopNarratorSpeech();
         activeNarratorAudio = new Audio(audioUrl);
-        activeNarratorAudio.play();
+        await activeNarratorAudio.play();
       } catch (err) {
-        // Fallback darurat ke suara pria browser jika kuota TTS habis
+        showToast('Suara narator AI sedang sibuk, memakai suara cadangan perangkat.', 'error');
         if ('speechSynthesis' in window) {
-          const fallback = new SpeechSynthesisUtterance(text.replace(/[*#_`]/g, ''));
+          const fallback = new SpeechSynthesisUtterance(spokenText);
           fallback.lang = 'id-ID';
-          fallback.pitch = 0.85;
-          fallback.rate = 0.96;
+          fallback.pitch = 0.9;
+          fallback.rate = 0.98;
           window.speechSynthesis.speak(fallback);
         }
       } finally {
@@ -2632,11 +2636,12 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
       // Modal Koreksi Bacaan
       const reciteModal = document.getElementById('recitation-modal');
       document.getElementById('close-recitation-modal').addEventListener('click', () => {
+        stopNarratorSpeech();
         if (state.isRecording && state.mediaRecorder) state.mediaRecorder.stop();
-        window.speechSynthesis?.cancel();
         reciteModal.classList.add('hidden');
         reciteModal.classList.remove('flex');
       });
+      
       document.getElementById('btn-toggle-record').addEventListener('click', toggleAudioRecording);
       document.getElementById('btn-play-reference-ayah').addEventListener('click', () => {
         if (state.reciteContext) playSingleAyah(state.reciteContext.ayahIndex);
@@ -3071,9 +3076,34 @@ Terjemahan Ayat: "${ctx.ayahTranslation}"`;
     initQuranPWA();
 
     function formatSimpleMarkdown(text) {
-      return escapeHtml(text)
+      const cleaned = String(text || '')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/?[^>]+(>|$)/g, '');
+      return escapeHtml(cleaned)
         .replace(/\*\*(.*?)\*\*/g, '<strong class="text-emeraldLux-900 dark:text-goldLux-400">$1</strong>')
         .replace(/\*(.*?)\*/g, '<em>$1</em>');
+    }
+
+    function cleanAiResponseText(rawText) {
+      if (!rawText) return '';
+      return String(rawText)
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/?[^>]+(>|$)/g, '') // Buang semua tag HTML seperti <span ...> dan </span>
+        .replace(/\bQS\.?\s*/gi, "Qur'an Surat ")
+        .replace(/[*#_`]/g, '')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+
+    function stopNarratorSpeech() {
+      if (activeNarratorAudio) {
+        activeNarratorAudio.pause();
+        activeNarratorAudio.currentTime = 0;
+        activeNarratorAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
     }
   </script>
 </body>
