@@ -129,6 +129,12 @@
           <span class="hidden md:inline">Sifat Huruf</span>
         </button>
 
+        <!-- Tombol Popup Tab About -->
+        <button type="button" id="open-about-tab-btn" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 transition flex items-center gap-1.5 text-xs font-medium" title="Tentang Aplikasi QuranQ">
+          <i data-lucide="info" class="w-4 h-4 text-goldLux-400"></i>
+          <span class="hidden md:inline">About</span>
+        </button>
+
         <!-- Tombol Journal Language Qur'an -->
         <button id="open-journal-btn" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 transition flex items-center gap-1.5 text-xs font-medium relative" title="Journal Language Qur'an">
           <i data-lucide="notebook-pen" class="w-4 h-4 text-goldLux-400"></i>
@@ -146,7 +152,7 @@
         <!-- Tombol Smart AI & Global Search -->
         <button id="open-ai-search-btn" class="px-2.5 sm:px-3 py-2 rounded-xl bg-goldLux-500 hover:bg-goldLux-400 text-emeraldLux-950 transition flex items-center gap-1.5 text-xs font-bold shadow-md" title="Pencarian Kompleks & Tanya AI Qur'an">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
-          <span>AI</span>
+          <span></span>
         </button>
 
         <!-- Dark Mode Toggle -->
@@ -237,7 +243,7 @@
           </div>
         </div>
 
-        <!-- Kontrol Pemutar Audio Surah, Dropdown Qori, Ulang Ayat & Salin Data -->
+        <!-- Kontrol Pemutar Audio Surah, Dropdown Qori, Ulangan & Salin Data -->
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-3 mt-4 pt-3 border-t border-white/10">
           <div class="flex flex-wrap items-center gap-2">
             <button id="play-surah-btn" class="px-4 py-2 rounded-xl bg-goldLux-500 hover:bg-goldLux-400 text-emeraldLux-950 font-semibold text-xs flex items-center gap-2 shadow transition">
@@ -253,16 +259,16 @@
               <i data-lucide="headphones" class="w-3.5 h-3.5 text-goldLux-400 shrink-0"></i>
               <label for="qori-select" class="text-[11px] text-emerald-100/90 hidden sm:inline">Qori:</label>
               <select id="qori-select" class="bg-emeraldLux-950/90 text-goldLux-400 text-xs font-semibold rounded-lg px-2 py-0.5 border border-goldLux-500/30 focus:outline-none">
-                <option value="Alafasy_128kbps">1. Musyari Rasyid Alafasy</option>
-                <option value="Ghamadi_40kbps">2. Sa'ad Alghamidy</option>
+                <option value="Alafasy_128kbps">1. Alafasy</option>
+                <option value="Ghamadi_40kbps">2. Alghamidy</option>
                 <option value="Abdullah_Basfar_192kbps">3. Ali Basfar</option>
                 <option value="Hudhaify_128kbps">4. Hudzaifi</option>
                 <option value="Abdullah_Matroud_128kbps" selected>5. Abdullah Almatrud</option>
                 <option value="Abdurrahmaan_As-Sudais_192kbps">6. Abdurrahman Assudais</option>
                 <option value="Saood_bin_Ibraaheem_Ash-Shuraym_128kbps">7. Suud Assuraim</option>
                 <option value="Abu_Bakr_Ash-Shaatree_128kbps">8. Abu Bakar Syatiri</option>
-                <option value="Hani_Rifai_192kbps">9. Hani Ar-Rifai</option>
-                <option value="Husary_128kbps">10. Mahmud Khalil Alkhusari</option>
+                <option value="Hani_Rifai_192kbps">9. Hani Rifai</option>
+                <option value="Husary_128kbps">10. Alkhusari</option>
                 <option value="MaherAlMuaiqly128kbps">11. Maher Almu'aiqily</option>
                 <option value="Muhammad_Ayyoub_128kbps">12. Muhammad Ayub</option>
                 <option value="Yasser_Ad-Dussary_128kbps">13. Yasir Addosary</option>
@@ -280,12 +286,13 @@
                 <option value="5">5 kali</option>
                 <option value="infinite">Terus-menerus</option>
               </select>
-              <button type="button" id="toggle-loop-surah-btn" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 border border-white/15 font-medium text-xs flex items-center gap-1.5 transition" title="Ulangi Seluruh Surah Penuh">
-              <i data-lucide="repeat" class="w-3.5 h-3.5 text-goldLux-400"></i>
-              <span id="loop-surah-label">Loop Surah: Off</span>
-              </button>
               <span id="repeat-progress-badge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-goldLux-500 text-emeraldLux-950"></span>
             </div>
+
+            <button type="button" id="toggle-loop-surah-btn" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 border border-white/15 font-medium text-xs flex items-center gap-1.5 transition" title="Ulangi Seluruh Surah Penuh">
+              <i data-lucide="repeat" class="w-3.5 h-3.5 text-goldLux-400"></i>
+              <span id="loop-surah-label">Loop Surah: Off</span>
+            </button>
           </div>
 
           <div class="flex items-center gap-2">
@@ -602,7 +609,7 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- MODAL 5: SMART QUR'AN AI CHAT & PENCARIAN GLOBAL                          -->
+  <!-- MODAL 5: SMART QUR'AN AI CHAT, PENCARIAN GLOBAL & TAB ABOUT              -->
   <!-- ========================================================================= -->
   <div id="ai-search-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-2 sm:p-4 transition-opacity">
     <div class="bg-white dark:bg-slate-900 w-full max-w-4xl h-[90vh] sm:h-[85vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
@@ -613,12 +620,12 @@
           </div>
           <div>
             <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
-              Smart Qur'an AI & Pencarian Kompleks
+              Smart Qur'an AI &amp; Pencarian Kompleks
               <span id="corpus-status-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/15 text-amber-200 border border-white/20">
                 Siap Mengindeks 6.236 Ayat
               </span>
             </h3>
-            <p class="text-[11px] text-emerald-200/80">Tanya statistik huruf, akhiran sukun, pencarian teks Arab & terjemah lintas 114 surah</p>
+            <p class="text-[11px] text-emerald-200/80">Tanya statistik huruf, akhiran sukun, pencarian teks Arab &amp; terjemah lintas 114 surah</p>
           </div>
         </div>
         <button id="close-ai-search-modal" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
@@ -626,17 +633,22 @@
         </button>
       </div>
 
-      <div class="px-5 pt-3 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 shrink-0">
-        <button data-aitab="chat" class="ai-tab-btn active px-4 py-2.5 text-xs font-bold border-b-2 border-goldLux-500 text-emeraldLux-900 dark:text-goldLux-400 flex items-center gap-1.5">
+      <div class="px-5 pt-3 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 overflow-x-auto shrink-0">
+        <button type="button" data-aitab="chat" class="ai-tab-btn active px-4 py-2.5 text-xs font-bold border-b-2 border-goldLux-500 text-emeraldLux-900 dark:text-goldLux-400 flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="message-square-sparkles" class="w-4 h-4"></i>
           Tanya Jawab Pintar (AI + Data Eksak)
         </button>
-        <button data-aitab="search" class="ai-tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1.5">
+        <button type="button" data-aitab="search" class="ai-tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="search-code" class="w-4 h-4"></i>
-          Pencarian Global (Arab & Terjemah)
+          Pencarian Global (Arab &amp; Terjemah)
+        </button>
+        <button type="button" data-aitab="about" class="ai-tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="info" class="w-4 h-4"></i>
+          About
         </button>
       </div>
 
+      <!-- TAB 1: CHAT AI PINTAR -->
       <div id="tab-content-chat" class="flex-1 flex flex-col overflow-hidden">
         <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
           <div class="flex items-start gap-3">
@@ -648,7 +660,7 @@
               <p>Saya terhubung langsung dengan mesin penghitung 114 surah (6.236 ayat) dan AI linguistik. Contoh pertanyaan:</p>
               <div class="flex flex-wrap gap-1.5 pt-1">
                 <button type="button" onclick="fillPromptAndSend('Ada berapa kata Muhammad dalam bahasa Arab dan terjemah?')" class="text-left text-[11px] px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:border-goldLux-500 border border-slate-200 dark:border-slate-700 transition">
-                  "Ada berapa kata Muhammad dalam Arab & terjemah?"
+                  "Ada berapa kata Muhammad dalam Arab &amp; terjemah?"
                 </button>
                 <button type="button" onclick="fillPromptAndSend('Surat apa saja yang tidak mengandung huruf nun?')" class="text-left text-[11px] px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:border-goldLux-500 border border-slate-200 dark:border-slate-700 transition">
                   "Surat apa yang tidak mengandung huruf nun?"
@@ -670,6 +682,7 @@
         </form>
       </div>
 
+      <!-- TAB 2: PENCARIAN GLOBAL -->
       <div id="tab-content-search" class="hidden flex-1 flex flex-col overflow-hidden">
         <div class="p-4 bg-slate-50/70 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800 space-y-3 shrink-0">
           <div class="flex flex-col sm:flex-row gap-2">
@@ -678,7 +691,7 @@
               <input type="text" id="global-search-input" placeholder="Ketik teks Arab (misal: محمد / الرحمن) atau terjemahan Indonesia..." class="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-goldLux-500 focus:outline-none">
             </div>
             <select id="global-search-mode" class="px-3 py-2.5 text-xs font-medium rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-goldLux-500 focus:outline-none">
-              <option value="both">Arab & Terjemah</option>
+              <option value="both">Arab &amp; Terjemah</option>
               <option value="arabic">Teks Arab (Abaikan Harakat)</option>
               <option value="arabic_exact">Teks Arab Persis (Dengan Harakat)</option>
               <option value="translation">Terjemahan Indonesia</option>
@@ -693,6 +706,39 @@
           </div>
         </div>
         <div id="global-search-results" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      </div>
+
+      <!-- TAB 3: ABOUT -->
+      <div id="tab-content-about" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 text-xs sm:text-sm">
+        <div class="islamic-pattern rounded-2xl p-5 text-white border border-goldLux-500/30 space-y-1.5">
+          <span class="inline-block text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-goldLux-500/20 text-goldLux-400 border border-goldLux-400/30 font-semibold">
+            Tentang QuranQ Explorer
+          </span>
+          <h4 class="text-lg sm:text-xl font-bold">Al-Qur'an Data &amp; Analytics Explorer</h4>
+          <p class="text-xs text-emerald-100/90 leading-relaxed">
+            Aplikasi eksplorasi Al-Qur'an berbasis web untuk membantu membaca, menyimak, menelaah struktur bahasa, melatih ketepatan bacaan, serta mencatat tadabbur harian atas firman Allah subhanahu wata'ala yang disampaikan melalui Nabi Muhammad shallallaahu 'alaihi wasallam.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+          <div class="font-bold text-emeraldLux-900 dark:text-goldLux-400">Fitur yang Tersedia</div>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+            <li><strong>Penjelajah 114 Surat &amp; Statistik Huruf:</strong> Filter Makkiyah dan Madaniyah, pencarian surat, loncat ke nomor ayat, pengaturan ukuran huruf Arab, mode gelap, serta statistik ayat, kata, huruf, dan distribusi frekuensi 28 huruf Hijaiyah.</li>
+            <li><strong>Pemutar Murottal, Pilihan Qori &amp; Ulangan:</strong> Putar satu ayat atau satu surat penuh, pilih qori (termasuk Syaikh Ayman Suwaid), atur jumlah ulangan per ayat (sekali jalan, 3 kali, 5 kali, atau terus-menerus), serta ulangi seluruh surat penuh.</li>
+            <li><strong>Bedah Kata, Tajwid, Sifat Huruf &amp; Nahwu/Sharaf:</strong> Klik kata Arab pada ayat untuk meninjau hukum bacaan yang terdeteksi, makhraj dan sifat huruf per huruf, ensiklopedia sifatul huruf, serta analisis nahwu dan sharaf.</li>
+            <li><strong>Simak &amp; Evaluasi Bacaan Suara:</strong> Rekam bacaan ayat melalui mikrofon untuk mengecek makhraj, harakat, dan aturan bacaan disertai pemutaran suara pembacaan evaluasi.</li>
+            <li><strong>Tanya Jawab Data &amp; Pencarian Global:</strong> Cari teks Arab, terjemahan bahasa Indonesia, atau ayat berakhiran huruf/sukun di seluruh 6.236 ayat, sekaligus bertanya analisis berbasis data.</li>
+            <li><strong>Journal Language Qur'an, Bookmark &amp; Riwayat:</strong> Simpan ayat favorit, pantau riwayat ayat terakhir dibaca, dan tulis catatan bedah bahasa, refleksi tadabbur, serta rencana aksi dengan ekspor berkas Markdown (.md).</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 space-y-1">
+          <div class="text-[11px] uppercase tracking-wider text-amber-800 dark:text-amber-300 font-semibold">Pembuat</div>
+          <div class="text-base font-bold text-emeraldLux-900 dark:text-goldLux-400">Amiza</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Dikembangkan sebagai media bantu pembelajaran, kajian bahasa, dan muroja'ah Al-Qur'an. Semoga bermanfaat dengan izin Allah ta'ala.
+          </p>
+        </div>
       </div>
     </div>
   </div>
@@ -777,7 +823,7 @@
       'Abu_Bakr_Ash-Shaatree_128kbps': { label: '8. Abu Bakar Syatiri', folder: 'Abu_Bakr_Ash-Shaatree_128kbps' },
       'Hani_Rifai_192kbps': { label: '9. Hani Rifai', folder: 'Hani_Rifai_192kbps' },
       'Husary_128kbps': { label: '10. Alkhusari', folder: 'Husary_128kbps' },
-      'MaherAlMuaiqly128kbps': { label: '11. Maher Almu\'aiqily', folder: 'MaherAlMuaiqly128kbps' },
+      'MaherAlMuaiqly128kbps': { label: "11. Maher Almu'aiqily", folder: 'MaherAlMuaiqly128kbps' },
       'Muhammad_Ayyoub_128kbps': { label: '12. Muhammad Ayub', folder: 'Muhammad_Ayyoub_128kbps' },
       'Yasser_Ad-Dussary_128kbps': { label: '13. Yasir Addosary', folder: 'Yasser_Ad-Dussary_128kbps' },
       'Minshawy_Murattal_128kbps': { label: '14. Alminsyawi', folder: 'Minshawy_Murattal_128kbps' },
@@ -1268,6 +1314,42 @@
       } else {
         badge.textContent = '';
         badge.classList.add('hidden');
+      }
+    }
+
+    function initLoopSurahSelection() {
+      try {
+        const savedLoop = localStorage.getItem('quranq_loop_surah');
+        if (savedLoop === 'true' || savedLoop === 'false') {
+          state.repeatFullSurah = savedLoop === 'true';
+        }
+      } catch (e) {}
+
+      const btn = document.getElementById('toggle-loop-surah-btn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          state.repeatFullSurah = !state.repeatFullSurah;
+          try {
+            localStorage.setItem('quranq_loop_surah', String(state.repeatFullSurah));
+          } catch (err) {}
+          updateLoopSurahButtonUI();
+          showToast(state.repeatFullSurah ? 'Loop seluruh surah aktif' : 'Loop seluruh surah dimatikan');
+        });
+      }
+      updateLoopSurahButtonUI();
+    }
+
+    function updateLoopSurahButtonUI() {
+      const btn = document.getElementById('toggle-loop-surah-btn');
+      const label = document.getElementById('loop-surah-label');
+      if (!btn || !label) return;
+
+      if (state.repeatFullSurah) {
+        btn.className = 'px-3 py-2 rounded-xl bg-goldLux-500 text-emeraldLux-950 border border-goldLux-400 font-bold text-xs flex items-center gap-1.5 shadow transition';
+        label.textContent = 'Loop Surah: On';
+      } else {
+        btn.className = 'px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 border border-white/15 font-medium text-xs flex items-center gap-1.5 transition';
+        label.textContent = 'Loop Surah: Off';
       }
     }
 
@@ -2279,42 +2361,6 @@ Lakukan audit ketat dengan langkah wajib berikut:
       playAudioAtIndex(0, 1);
     }
 
-    function initLoopSurahSelection() {
-      try {
-        const savedLoop = localStorage.getItem('quranq_loop_surah');
-        if (savedLoop === 'true' || savedLoop === 'false') {
-          state.repeatFullSurah = savedLoop === 'true';
-        }
-      } catch (e) {}
-
-      const btn = document.getElementById('toggle-loop-surah-btn');
-      if (btn) {
-        btn.addEventListener('click', () => {
-          state.repeatFullSurah = !state.repeatFullSurah;
-          try {
-            localStorage.setItem('quranq_loop_surah', String(state.repeatFullSurah));
-          } catch (err) {}
-          updateLoopSurahButtonUI();
-          showToast(state.repeatFullSurah ? 'Loop seluruh surah aktif' : 'Loop seluruh surah dimatikan');
-        });
-      }
-      updateLoopSurahButtonUI();
-    }
-
-    function updateLoopSurahButtonUI() {
-      const btn = document.getElementById('toggle-loop-surah-btn');
-      const label = document.getElementById('loop-surah-label');
-      if (!btn || !label) return;
-
-      if (state.repeatFullSurah) {
-        btn.className = 'px-3 py-2 rounded-xl bg-goldLux-500 text-emeraldLux-950 border border-goldLux-400 font-bold text-xs flex items-center gap-1.5 shadow transition';
-        label.textContent = 'Loop Surah: On';
-      } else {
-        btn.className = 'px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 border border-white/15 font-medium text-xs flex items-center gap-1.5 transition';
-        label.textContent = 'Loop Surah: Off';
-      }
-    }
-
     function playAudioAtIndex(index, repeatAttempt = 1) {
       if (!Array.isArray(state.audioQueue) || state.audioQueue.length === 0) {
         stopAudio();
@@ -2873,6 +2919,22 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
       selectSurah(surahNum, ayahNum);
     }
 
+    function switchAiModalTab(tab) {
+      document.querySelectorAll('.ai-tab-btn').forEach(b => {
+        const active = b.dataset.aitab === tab;
+        b.classList.toggle('active', active);
+        b.classList.toggle('border-goldLux-500', active);
+        b.classList.toggle('text-emeraldLux-900', active);
+        b.classList.toggle('dark:text-goldLux-400', active);
+        b.classList.toggle('border-transparent', !active);
+        b.classList.toggle('text-slate-500', !active);
+      });
+
+      document.getElementById('tab-content-chat').classList.toggle('hidden', tab !== 'chat');
+      document.getElementById('tab-content-search').classList.toggle('hidden', tab !== 'search');
+      document.getElementById('tab-content-about').classList.toggle('hidden', tab !== 'about');
+    }
+
     function loadBookmarksAndHistoryFromStorage() {
       try {
         const bkRaw = localStorage.getItem('quranq_bookmarked_ayahs');
@@ -3180,28 +3242,24 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
       const openAiModal = () => {
         aiModal.classList.remove('hidden');
         aiModal.classList.add('flex');
+        switchAiModalTab('chat');
         ensureFullQuranIndexed();
       };
       document.getElementById('open-ai-search-btn').addEventListener('click', openAiModal);
       document.getElementById('mobile-nav-ai').addEventListener('click', openAiModal);
+      document.getElementById('open-about-tab-btn')?.addEventListener('click', () => {
+        aiModal.classList.remove('hidden');
+        aiModal.classList.add('flex');
+        switchAiModalTab('about');
+        if (window.lucide) lucide.createIcons();
+      });
       document.getElementById('close-ai-search-modal').addEventListener('click', () => {
         aiModal.classList.add('hidden');
         aiModal.classList.remove('flex');
       });
 
       document.querySelectorAll('.ai-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.ai-tab-btn').forEach(b => {
-            b.classList.remove('active', 'border-goldLux-500', 'text-emeraldLux-900', 'dark:text-goldLux-400');
-            b.classList.add('border-transparent', 'text-slate-500');
-          });
-          btn.classList.add('active', 'border-goldLux-500', 'text-emeraldLux-900', 'dark:text-goldLux-400');
-          btn.classList.remove('border-transparent', 'text-slate-500');
-
-          const target = btn.dataset.aitab;
-          document.getElementById('tab-content-chat').classList.toggle('hidden', target !== 'chat');
-          document.getElementById('tab-content-search').classList.toggle('hidden', target !== 'search');
-        });
+        btn.addEventListener('click', () => switchAiModalTab(btn.dataset.aitab));
       });
 
       document.getElementById('ai-chat-form').addEventListener('submit', (e) => {
