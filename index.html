@@ -152,7 +152,7 @@
         <!-- Tombol Smart AI & Global Search -->
         <button id="open-ai-search-btn" class="px-2.5 sm:px-3 py-2 rounded-xl bg-goldLux-500 hover:bg-goldLux-400 text-emeraldLux-950 transition flex items-center gap-1.5 text-xs font-bold shadow-md" title="Pencarian Kompleks & Tanya AI Qur'an">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
-          <span></span>
+          <span>Tanya AI</span>
         </button>
 
         <!-- Dark Mode Toggle -->
@@ -259,21 +259,21 @@
               <i data-lucide="headphones" class="w-3.5 h-3.5 text-goldLux-400 shrink-0"></i>
               <label for="qori-select" class="text-[11px] text-emerald-100/90 hidden sm:inline">Qori:</label>
               <select id="qori-select" class="bg-emeraldLux-950/90 text-goldLux-400 text-xs font-semibold rounded-lg px-2 py-0.5 border border-goldLux-500/30 focus:outline-none">
-                <option value="Alafasy_128kbps">1. Alafasy</option>
-                <option value="Ghamadi_40kbps">2. Alghamidy</option>
+                <option value="Alafasy_128kbps">1. Musyari Rasyid Alafasy</option>
+                <option value="Ghamadi_40kbps">2. Sa'ad Alghamidy</option>
                 <option value="Abdullah_Basfar_192kbps">3. Ali Basfar</option>
-                <option value="Hudhaify_128kbps">4. Hudzaifi</option>
+                <option value="Hudhaify_128kbps">4. Ali Hudzaifi</option>
                 <option value="Abdullah_Matroud_128kbps" selected>5. Abdullah Almatrud</option>
                 <option value="Abdurrahmaan_As-Sudais_192kbps">6. Abdurrahman Assudais</option>
                 <option value="Saood_bin_Ibraaheem_Ash-Shuraym_128kbps">7. Suud Assuraim</option>
                 <option value="Abu_Bakr_Ash-Shaatree_128kbps">8. Abu Bakar Syatiri</option>
-                <option value="Hani_Rifai_192kbps">9. Hani Rifai</option>
-                <option value="Husary_128kbps">10. Alkhusari</option>
+                <option value="Hani_Rifai_192kbps">9. Hani Ar-Rifai</option>
+                <option value="Husary_128kbps">10. Mahmud Khalil Alkhusari</option>
                 <option value="MaherAlMuaiqly128kbps">11. Maher Almu'aiqily</option>
                 <option value="Muhammad_Ayyoub_128kbps">12. Muhammad Ayub</option>
                 <option value="Yasser_Ad-Dussary_128kbps">13. Yasir Addosary</option>
                 <option value="Minshawy_Murattal_128kbps">14. Alminsyawi</option>
-                <option value="Ayman_Sowaid_64kbps">15. Syaikh Ayman Suwaid</option>
+                <option value="Ayman_Sowaid_64kbps">15. Ayman Suwaid</option>
               </select>
             </div>
 
@@ -396,13 +396,13 @@
 
         <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-[11px] sm:text-xs font-semibold">
           <button type="button" data-wordtab="tajwid" class="word-tab-btn active py-2 rounded-lg bg-white dark:bg-slate-700 text-emeraldLux-900 dark:text-goldLux-400 shadow-xs transition">
-            1. Tajwid & Huruf
+1. Tajwid & Huruf
           </button>
           <button type="button" data-wordtab="nahwu" class="word-tab-btn py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-            2. Nahwu & Sharaf
+2. Nahwu & Sharaf
           </button>
           <button type="button" data-wordtab="sifat" class="word-tab-btn py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-            3. Ilmu Sifat Huruf
+3. Ilmu Sifat Huruf
           </button>
         </div>
 
@@ -1182,88 +1182,15 @@
 
     async function fetchWithTimeout(url, timeoutMs = 8000) {
       const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 20000);
-        let res;
-        try {
-          res = await fetch(GAS_PROXY_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ prompt: `${systemInstruction}\n\n${promptWithContext}` }),
-            signal: controller.signal
-          });
-        } finally {
-          clearTimeout(timer);
-        }
-
-        if (!res.ok) {
-          throw new Error(`Respon server HTTP ${res.status}`);
-        }
-
-        const responseData = await res.json();
-        if (responseData.error) throw new Error(responseData.error);
-        const aiText = responseData.answer || 'Maaf, tidak dapat menghasilkan jawaban saat ini.';
-
-        document.getElementById(loadingId)?.remove();
-
-        let quickRefButtonsHTML = '';
-        const extractedRefs = [];
-        localFacts.forEach(fact => {
-          if (fact.arabicMatchingAyahs) fact.arabicMatchingAyahs.forEach(r => extractedRefs.push(r));
-          if (fact.sampleMatchingAyahs) fact.sampleMatchingAyahs.slice(0, 8).forEach(r => extractedRefs.push(r));
-        });
-
-        if (extractedRefs.length > 0) {
-          quickRefButtonsHTML = `
-            <div class="pt-3 mt-3 border-t border-slate-200 dark:border-slate-700">
-              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block mb-1.5">Buka Langsung Ayat Terkait:</span>
-              <div class="flex flex-wrap gap-1.5">
-                ${extractedRefs.slice(0, 10).map(r => `
-                  <button type="button" onclick="jumpFromModalToAyah(${r.surahNum}, ${r.ayahNum})" class="px-2.5 py-1 rounded-lg bg-emeraldLux-900 hover:bg-emeraldLux-800 text-goldLux-400 text-[11px] font-medium transition">
-                    ${r.ref}
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-          `;
-        }
-
-        const aiBubble = document.createElement('div');
-        aiBubble.className = 'flex items-start gap-3';
-        aiBubble.innerHTML = `
-          <div class="w-8 h-8 rounded-xl bg-emeraldLux-900 text-goldLux-400 flex items-center justify-center shrink-0 mt-0.5">
-            <i data-lucide="bot" class="w-4 h-4"></i>
-          </div>
-          <div class="bg-slate-100 dark:bg-slate-800/90 rounded-2xl rounded-tl-none p-4 text-xs sm:text-sm text-slate-800 dark:text-slate-100 max-w-2xl leading-relaxed shadow-xs">
-            <div class="whitespace-pre-line">${formatSimpleMarkdown(aiText)}</div>
-            ${quickRefButtonsHTML}
-          </div>
-        `;
-        chatContainer.appendChild(aiBubble);
-        if (window.lucide) lucide.createIcons();
-        chatContainer.scrollTop = chatContainer.scrollHeight;
-
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res;
       } catch (err) {
-        document.getElementById(loadingId)?.remove();
-        const errMsg = err && err.name === 'AbortError'
-          ? 'Waktu tunggu respons server habis (timeout 20 detik). Silakan coba lagi.'
-          : (err && err.message ? err.message : String(err));
-
-        const errBubble = document.createElement('div');
-        errBubble.className = 'flex items-start gap-3';
-        errBubble.innerHTML = `
-          <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
-          </div>
-          <div class="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 rounded-2xl rounded-tl-none p-4 text-xs sm:text-sm max-w-2xl leading-relaxed">
-            <strong>Belum dapat menjawab:</strong> ${escapeHtml(errMsg)}
-          </div>
-        `;
-        chatContainer.appendChild(errBubble);
-        if (window.lucide) lucide.createIcons();
-        chatContainer.scrollTop = chatContainer.scrollHeight;
-        showToast('AI Error: ' + errMsg, 'error');
-      } finally {
-        submitBtn.disabled = false;
+        clearTimeout(timer);
+        throw err;
       }
     }
 
@@ -2835,11 +2762,24 @@ Lakukan audit ketat dengan langkah wajib berikut:
 Data Komputasi Eksak dari Mesin Indeks Al-Qur'an (6.236 Ayat):
 ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filter regex khusus yang terpicu; jawab berdasarkan pengetahuan Ulumul Qur\'an dan mushaf Uthmani yang akurat.'}`;
 
-        const res = await fetch(GAS_PROXY_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ prompt: `${systemInstruction}\n\n${promptWithContext}` })
-        });
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        let res;
+        try {
+          res = await fetch(GAS_PROXY_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ prompt: `${systemInstruction}\n\n${promptWithContext}` }),
+            signal: controller.signal
+          });
+        } finally {
+          clearTimeout(timer);
+        }
+
+        if (!res.ok) {
+          throw new Error(`Respon server HTTP ${res.status}`);
+        }
+
         const responseData = await res.json();
         if (responseData.error) throw new Error(responseData.error);
         const aiText = responseData.answer || 'Maaf, tidak dapat menghasilkan jawaban saat ini.';
@@ -2885,7 +2825,24 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
 
       } catch (err) {
         document.getElementById(loadingId)?.remove();
-        showToast('AI Error: ' + err.message, 'error');
+        const errMsg = err && err.name === 'AbortError'
+          ? 'Waktu tunggu respons server habis (timeout 20 detik). Silakan coba lagi.'
+          : (err && err.message ? err.message : String(err));
+
+        const errBubble = document.createElement('div');
+        errBubble.className = 'flex items-start gap-3';
+        errBubble.innerHTML = `
+          <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+          </div>
+          <div class="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 rounded-2xl rounded-tl-none p-4 text-xs sm:text-sm max-w-2xl leading-relaxed">
+            <strong>Belum dapat menjawab:</strong> ${escapeHtml(errMsg)}
+          </div>
+        `;
+        chatContainer.appendChild(errBubble);
+        if (window.lucide) lucide.createIcons();
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+        showToast('AI Error: ' + errMsg, 'error');
       } finally {
         submitBtn.disabled = false;
       }
