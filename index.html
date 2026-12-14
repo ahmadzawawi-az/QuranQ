@@ -811,29 +811,29 @@
 
   <!-- Bottom Navigation Bar Khusus Mobile -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1 py-2 flex items-center justify-around gap-1 text-[10px] font-medium">
-    <button id="mobile-nav-surah" type="button" class="flex flex-col items-center gap-1 text-emeraldLux-900 dark:text-goldLux-400 min-w-0">
+    <button id="mobile-nav-surah" class="flex flex-col items-center gap-1 text-emeraldLux-900 dark:text-goldLux-400">
       <i data-lucide="book-open" class="w-4 h-4"></i>
-      <span class="truncate">Surah</span>
+      <span>Surah</span>
     </button>
-    <button id="mobile-nav-sifat" type="button" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 min-w-0">
+    <button id="mobile-nav-sifat" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
       <i data-lucide="languages" class="w-4 h-4"></i>
-      <span class="truncate">Sifat Huruf</span>
+      <span>Sifat Huruf</span>
     </button>
-    <button id="mobile-nav-ai" type="button" class="flex flex-col items-center gap-1 text-goldLux-600 dark:text-goldLux-400 min-w-0">
+    <button id="mobile-nav-ai" class="flex flex-col items-center gap-1 text-goldLux-600 dark:text-goldLux-400">
       <i data-lucide="sparkles" class="w-4 h-4"></i>
-      <span class="truncate">Tanya AI</span>
+      <span>Tanya AI</span>
     </button>
-    <button id="mobile-nav-journal" type="button" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 min-w-0">
+    <button id="mobile-nav-journal" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
       <i data-lucide="notebook-pen" class="w-4 h-4"></i>
-      <span class="truncate">Jurnal</span>
+      <span>Jurnal</span>
     </button>
-    <button id="mobile-nav-about" type="button" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 min-w-0">
+    <button id="mobile-nav-about" type="button" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
       <i data-lucide="info" class="w-4 h-4"></i>
-      <span class="truncate">About</span>
+      <span>About</span>
     </button>
-    <button id="mobile-nav-top" type="button" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 min-w-0">
+    <button id="mobile-nav-top" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
       <i data-lucide="arrow-up-circle" class="w-4 h-4"></i>
-      <span class="truncate">Atas</span>
+      <span>Atas</span>
     </button>
   </nav>
 
@@ -1921,54 +1921,9 @@
       }
     }
 
-    function renderStructuredNahwuHTML(rawText) {
-      const cleaned = String(rawText || '')
-        .replace(/<br\s*\/?>/gi, '\n')
-        .replace(/<\/?[^>]+(>|$)/g, '')
-        .trim();
-
-      const blocks = cleaned
-        .split(/\n(?=\s*(?:\*\*)?[1-4][\.\)])/)
-        .map(b => b.trim())
-        .filter(Boolean);
-
-      if (blocks.length <= 1) {
-        return `
-          <div class="p-3.5 rounded-xl bg-white/85 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/80 whitespace-pre-line text-slate-800 dark:text-slate-100 leading-relaxed">
-            ${formatSimpleMarkdown(cleaned)}
-          </div>
-        `;
-      }
-
-      return blocks.map(block => {
-        const lines = block.split('\n');
-        const firstLine = (lines.shift() || '').trim();
-        const restText = lines.join('\n').trim();
-        return `
-          <div class="p-3.5 rounded-xl bg-white/85 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5">
-            <div class="font-bold text-emeraldLux-900 dark:text-goldLux-400 leading-snug">
-              ${formatSimpleMarkdown(firstLine)}
-            </div>
-            ${restText ? `<div class="whitespace-pre-line text-slate-700 dark:text-slate-200 leading-relaxed">${formatSimpleMarkdown(restText)}</div>` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
     async function fetchNahwuSharafAnalysis(ctx) {
       const container = document.getElementById('nahwu-sharaf-content');
-      if (!container) return;
-
-      if (!ctx || !ctx.arabicWord) {
-        container.innerHTML = `<p class="text-slate-500 dark:text-slate-400 text-center py-3">Pilih kata Arab terlebih dahulu untuk melihat analisis Nahwu &amp; Sharaf.</p>`;
-        return;
-      }
-
-      const surahNumber = ctx.surahNumber || state.currentSurahNumber || 1;
-      const ayahNum = ctx.ayahNum || 1;
-      const wordPos = ctx.wordPos || 1;
-      const cacheKey = `${surahNumber}:${ayahNum}:${wordPos}:${ctx.arabicWord}`;
-
+      const cacheKey = `${ctx.surahNumber}:${ctx.ayahNum}:${ctx.wordPos}:${ctx.arabicWord}`;
       if (state.nahwuCache[cacheKey]) {
         container.innerHTML = state.nahwuCache[cacheKey];
         return;
@@ -1977,7 +1932,7 @@
       container.innerHTML = `
         <div class="flex items-center gap-2.5 text-emeraldLux-900 dark:text-goldLux-400 py-4 justify-center">
           <i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i>
-          <span class="font-medium">Membedah Nahwu (I'rab), Sharaf (Wazan) &amp; Tajwid kata "${escapeHtml(ctx.arabicWord)}"...</span>
+          <span class="font-medium">Membedah Nahwu (I'rab), Sharaf (Wazan) & Tajwid kata "${ctx.arabicWord}"...</span>
         </div>
       `;
       if (window.lucide) lucide.createIcons();
@@ -1989,44 +1944,26 @@
 3. **Bedah Sharaf (Morfologi)**: Akar kata 3 huruf (Jadzr), pola wazan (misal: فَعَلَ / فاعِل / مَفْعُول), bentuk shighah (Mashdar, Isim Fa'il, Fi'il Madhi/Mudhari', dll.), serta tasrif singkatnya.
 4. **Catatan Tajwid Kontekstual**: Hukum tajwid yang terjadi pada kata tersebut.`;
 
-        const prompt = `Bedah kata ke-${wordPos}: "${ctx.arabicWord}"
-${formatSurahRef(ctx.surahName || '', surahNumber, ayahNum, true)}
-Teks Ayat Lengkap: "${ctx.ayahText || ctx.arabicWord}"
-Terjemahan Ayat: "${ctx.ayahTranslation || ''}"`;
+        const prompt = `Bedah kata ke-${ctx.wordPos}: "${ctx.arabicWord}"
+${formatSurahRef(ctx.surahName, ctx.surahNumber, ctx.ayahNum, true)}
+Teks Ayat Lengkap: "${ctx.ayahText}"
+Terjemahan Ayat: "${ctx.ayahTranslation}"`;
 
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 20000);
-        let res;
-        try {
-          res = await fetch(GAS_PROXY_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ prompt: `${systemInstruction}\n\n${prompt}` }),
-            signal: controller.signal
-          });
-        } finally {
-          clearTimeout(timer);
-        }
-
-        if (!res.ok) {
-          throw new Error(`Respon server HTTP ${res.status}`);
-        }
-
+        const res = await fetch(GAS_PROXY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ prompt: `${systemInstruction}\n\n${prompt}` })
+        });
         const responseData = await res.json();
         if (responseData.error) throw new Error(responseData.error);
-
         const text = responseData.answer || 'Analisis tidak tersedia.';
-        const formattedHTML = renderStructuredNahwuHTML(text);
+        const formattedHTML = `<div class="whitespace-pre-line text-slate-800 dark:text-slate-100 leading-relaxed">${formatSimpleMarkdown(text)}</div>`;
         state.nahwuCache[cacheKey] = formattedHTML;
         container.innerHTML = formattedHTML;
       } catch (err) {
-        const errMsg = err && err.name === 'AbortError'
-          ? 'Waktu tunggu respons habis (timeout 20 detik). Silakan coba lagi.'
-          : (err && err.message ? err.message : String(err));
-
         container.innerHTML = `
           <div class="text-center py-3 space-y-2">
-            <p class="text-red-500">Gagal memuat analisis AI Nahwu &amp; Sharaf: ${escapeHtml(errMsg)}</p>
+            <p class="text-red-500">Gagal memuat analisis AI Nahwu & Sharaf: ${escapeHtml(err.message)}</p>
             <button type="button" onclick="fetchNahwuSharafAnalysis(state.activeWordContext)" class="px-3 py-1.5 rounded-lg bg-emeraldLux-900 text-goldLux-400 font-semibold">Coba Lagi</button>
           </div>
         `;
@@ -2128,19 +2065,14 @@ Terjemahan Ayat: "${ctx.ayahTranslation || ''}"`;
           reader.readAsDataURL(audioBlob);
         });
 
-        const prompt = `Anda adalah Penguji Tahsin & Qira'at bersanad yang SANGAT TELITI dan KRITIS. Dengarkan rekaman audio bacaan pengguna berikut ini secara fonetik murni tanpa mengasumsikan bacaannya benar.
+        const prompt = `Anda adalah Penguji Tahsin & Qira'at bersanad yang teliti. Dengarkan rekaman audio bacaan pengguna berikut secara fonetik apa adanya tanpa mengasumsikan bacaannya benar.
 
-Teks mushaf standar yang seharusnya dibaca:
-${formatSurahRef(state.reciteContext.surahName, state.reciteContext.surahNumber, state.reciteContext.ayahNum, true)}:
+Teks mushaf (${formatSurahRef(state.reciteContext.surahName, state.reciteContext.surahNumber, state.reciteContext.ayahNum, true)}):
 "${state.reciteContext.arabicText}"
 
-Lakukan audit ketat dengan langkah wajib berikut:
-1. **Transkripsi Fonetik Apa Adanya**: Dengarkan setiap huruf yang diucapkan pembicara. Jangan otomatis mengoreksi sendiri di kepala Anda. Jika pembicara mengucapkan huruf yang salah makhraj (misalnya الْحَمْدُ dengan Ha pedas ح malah terdengar seperti هـ 'Alhamdu/Alhemdu', atau ع terdengar seperti أ, atau ص terdengar seperti س, atau ق terdengar seperti ك), CATAT sebagai KESALAHAN FATAL (Lahn Jali) karena mengubah huruf dan makna!
-2. **Audit Harakat & Panjang Mad**: Periksa apakah ada harakat fathah/kasrah/dhammah/sukun yang tertukar, atau mad yang dipendekkan/dipanjangkan tidak semestinya.
-3. **Audit Tajwid**: Periksa ghunnah, qalqalah, idgham, ikhfa, dan tafkhim/tarqiq.
-4. **Format Jawaban (Langsung & Tegas dalam Bahasa Indonesia, tanpa tag HTML)**:
-  - Jika ada kesalahan huruf/makhraj atau harakat sekecil apa pun: Awali dengan **"Perlu Perbaikan (Ditemukan Kesalahan Makhraj/Bacaan):"** lalu sebutkan kata yang salah, bunyi yang terdengar, dan cara membetulkan makhrajnya secara spesifik.
-  - Hanya nyatakan **"Bacaan Sudah Tepat"** apabila makhraj setiap huruf, harakat, dan panjang mad benar-benar bersih tanpa cacat.`;
+Buat koreksi yang SINGKAT, padat, dan langsung pada inti (maksimal 3–4 kalimat ringkas, tanpa tag HTML):
+- Jika ada kesalahan makhraj, harakat, atau panjang mad: awali dengan "Perlu Perbaikan:" lalu sebutkan kata/bagian yang salah dan cara memperbaikinya secara ringkas.
+- Jika sudah tepat: awali dengan "Bacaan Sudah Tepat" diikuti 1 kalimat singkat.`;
 
         const res = await fetch(GAS_PROXY_URL, {
           method: 'POST',
@@ -2155,7 +2087,7 @@ Lakukan audit ketat dengan langkah wajib berikut:
         const data = await res.json();
         if (data.error) throw new Error(data.error);
 
-        const feedback = data.answer || 'Tidak dapat mengevaluasi rekaman.';
+        const feedback = (data.answer || 'Tidak dapat mengevaluasi rekaman.').trim();
         state.lastCorrectionText = feedback;
         feedbackEl.innerHTML = formatSimpleMarkdown(feedback);
         speakIndonesianFeedback(feedback);
@@ -2853,24 +2785,11 @@ Lakukan audit ketat dengan langkah wajib berikut:
 Data Komputasi Eksak dari Mesin Indeks Al-Qur'an (6.236 Ayat):
 ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filter regex khusus yang terpicu; jawab berdasarkan pengetahuan Ulumul Qur\'an dan mushaf Uthmani yang akurat.'}`;
 
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 20000);
-        let res;
-        try {
-          res = await fetch(GAS_PROXY_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ prompt: `${systemInstruction}\n\n${promptWithContext}` }),
-            signal: controller.signal
-          });
-        } finally {
-          clearTimeout(timer);
-        }
-
-        if (!res.ok) {
-          throw new Error(`Respon server HTTP ${res.status}`);
-        }
-
+        const res = await fetch(GAS_PROXY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ prompt: `${systemInstruction}\n\n${promptWithContext}` })
+        });
         const responseData = await res.json();
         if (responseData.error) throw new Error(responseData.error);
         const aiText = responseData.answer || 'Maaf, tidak dapat menghasilkan jawaban saat ini.';
@@ -2916,24 +2835,7 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
 
       } catch (err) {
         document.getElementById(loadingId)?.remove();
-        const errMsg = err && err.name === 'AbortError'
-          ? 'Waktu tunggu respons server habis (timeout 20 detik). Silakan coba lagi.'
-          : (err && err.message ? err.message : String(err));
-
-        const errBubble = document.createElement('div');
-        errBubble.className = 'flex items-start gap-3';
-        errBubble.innerHTML = `
-          <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
-          </div>
-          <div class="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 rounded-2xl rounded-tl-none p-4 text-xs sm:text-sm max-w-2xl leading-relaxed">
-            <strong>Belum dapat menjawab:</strong> ${escapeHtml(errMsg)}
-          </div>
-        `;
-        chatContainer.appendChild(errBubble);
-        if (window.lucide) lucide.createIcons();
-        chatContainer.scrollTop = chatContainer.scrollHeight;
-        showToast('AI Error: ' + errMsg, 'error');
+        showToast('AI Error: ' + err.message, 'error');
       } finally {
         submitBtn.disabled = false;
       }
