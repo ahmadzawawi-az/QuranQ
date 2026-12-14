@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Al-Qur'an Data & Analytics Explorer</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -71,6 +71,28 @@
       background-color: rgba(251, 191, 36, 0.2);
       color: #FBBF24;
     }
+    body {
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+    .nahwu-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .dark .nahwu-card {
+      background-color: rgba(15, 23, 42, 0.75);
+      border-color: rgba(51, 65, 85, 0.7);
+    }
+    .nahwu-card-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #064E3B;
+    }
+    .dark .nahwu-card-title {
+      color: #FBBF24;
+    }
   </style>
 
   <!-- PWA & Ikon Al-Qur'an SVG (Emerald & Gold) -->
@@ -121,6 +143,13 @@
           <span class="text-xs font-arabic">ع</span>
           <input type="range" id="font-size-slider" min="24" max="52" value="34" class="w-16 accent-goldLux-500 cursor-pointer">
           <span class="text-base font-arabic">ع</span>
+        </div>
+
+        <!-- Pengatur Ukuran Font Teks Aplikasi (A- / A+) -->
+        <div class="flex items-center gap-1 bg-white/10 rounded-xl px-2 py-1 border border-white/15" title="Ukuran Font Teks Aplikasi">
+          <button type="button" id="ui-font-dec-btn" class="px-1.5 py-0.5 rounded-lg hover:bg-white/15 text-xs font-bold text-amber-200 transition" aria-label="Perkecil Ukuran Font">A-</button>
+          <span id="ui-font-size-label" class="text-[11px] font-semibold text-white min-w-[34px] text-center">16px</span>
+          <button type="button" id="ui-font-inc-btn" class="px-1.5 py-0.5 rounded-lg hover:bg-white/15 text-xs font-bold text-goldLux-400 transition" aria-label="Perbesar Ukuran Font">A+</button>
         </div>
 
         <!-- Tombol Ensiklopedia Sifat Huruf -->
@@ -842,6 +871,7 @@
       filterType: 'all',
       searchQuery: '',
       arabicFontSize: 34,
+      uiFontSize: 16,
       selectedQori: 'Abdullah_Matroud_128kbps',
       isPlayingSurah: false,
       repeatFullSurah: false,
@@ -1893,9 +1923,54 @@
       }
     }
 
+    function renderStructuredNahwuHTML(rawText) {
+      const cleaned = String(rawText || '')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/?[^>]+(>|$)/g, '')
+        .trim();
+
+      const blocks = cleaned
+        .split(/\n(?=\s*(?:\*\*)?[1-4][\.\)])/)
+        .map(b => b.trim())
+        .filter(Boolean);
+
+      if (blocks.length <= 1) {
+        return `
+          <div class="p-3.5 rounded-xl bg-white/85 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/80 whitespace-pre-line text-slate-800 dark:text-slate-100 leading-relaxed">
+            ${formatSimpleMarkdown(cleaned)}
+          </div>
+        `;
+      }
+
+      return blocks.map(block => {
+        const lines = block.split('\n');
+        const firstLine = (lines.shift() || '').trim();
+        const restText = lines.join('\n').trim();
+        return `
+          <div class="p-3.5 rounded-xl bg-white/85 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5">
+            <div class="font-bold text-emeraldLux-900 dark:text-goldLux-400 leading-snug">
+              ${formatSimpleMarkdown(firstLine)}
+            </div>
+            ${restText ? `<div class="whitespace-pre-line text-slate-700 dark:text-slate-200 leading-relaxed">${formatSimpleMarkdown(restText)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
     async function fetchNahwuSharafAnalysis(ctx) {
       const container = document.getElementById('nahwu-sharaf-content');
-      const cacheKey = `${ctx.surahNumber}:${ctx.ayahNum}:${ctx.wordPos}:${ctx.arabicWord}`;
+      if (!container) return;
+
+      if (!ctx || !ctx.arabicWord) {
+        container.innerHTML = `<p class="text-slate-500 dark:text-slate-400 text-center py-3">Pilih kata Arab terlebih dahulu untuk melihat analisis Nahwu &amp; Sharaf.</p>`;
+        return;
+      }
+
+      const surahNumber = ctx.surahNumber || state.currentSurahNumber || 1;
+      const ayahNum = ctx.ayahNum || 1;
+      const wordPos = ctx.wordPos || 1;
+      const cacheKey = `${surahNumber}:${ayahNum}:${wordPos}:${ctx.arabicWord}`;
+
       if (state.nahwuCache[cacheKey]) {
         container.innerHTML = state.nahwuCache[cacheKey];
         return;
@@ -1904,7 +1979,7 @@
       container.innerHTML = `
         <div class="flex items-center gap-2.5 text-emeraldLux-900 dark:text-goldLux-400 py-4 justify-center">
           <i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i>
-          <span class="font-medium">Membedah Nahwu (I'rab), Sharaf (Wazan) & Tajwid kata "${ctx.arabicWord}"...</span>
+          <span class="font-medium">Membedah Nahwu (I'rab), Sharaf (Wazan) &amp; Tajwid kata "${escapeHtml(ctx.arabicWord)}"...</span>
         </div>
       `;
       if (window.lucide) lucide.createIcons();
@@ -1916,26 +1991,44 @@
 3. **Bedah Sharaf (Morfologi)**: Akar kata 3 huruf (Jadzr), pola wazan (misal: فَعَلَ / فاعِل / مَفْعُول), bentuk shighah (Mashdar, Isim Fa'il, Fi'il Madhi/Mudhari', dll.), serta tasrif singkatnya.
 4. **Catatan Tajwid Kontekstual**: Hukum tajwid yang terjadi pada kata tersebut.`;
 
-        const prompt = `Bedah kata ke-${ctx.wordPos}: "${ctx.arabicWord}"
-${formatSurahRef(ctx.surahName, ctx.surahNumber, ctx.ayahNum, true)}
-Teks Ayat Lengkap: "${ctx.ayahText}"
-Terjemahan Ayat: "${ctx.ayahTranslation}"`;
+        const prompt = `Bedah kata ke-${wordPos}: "${ctx.arabicWord}"
+${formatSurahRef(ctx.surahName || '', surahNumber, ayahNum, true)}
+Teks Ayat Lengkap: "${ctx.ayahText || ctx.arabicWord}"
+Terjemahan Ayat: "${ctx.ayahTranslation || ''}"`;
 
-        const res = await fetch(GAS_PROXY_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ prompt: `${systemInstruction}\n\n${prompt}` })
-        });
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        let res;
+        try {
+          res = await fetch(GAS_PROXY_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ prompt: `${systemInstruction}\n\n${prompt}` }),
+            signal: controller.signal
+          });
+        } finally {
+          clearTimeout(timer);
+        }
+
+        if (!res.ok) {
+          throw new Error(`Respon server HTTP ${res.status}`);
+        }
+
         const responseData = await res.json();
         if (responseData.error) throw new Error(responseData.error);
+
         const text = responseData.answer || 'Analisis tidak tersedia.';
-        const formattedHTML = `<div class="whitespace-pre-line text-slate-800 dark:text-slate-100 leading-relaxed">${formatSimpleMarkdown(text)}</div>`;
+        const formattedHTML = renderStructuredNahwuHTML(text);
         state.nahwuCache[cacheKey] = formattedHTML;
         container.innerHTML = formattedHTML;
       } catch (err) {
+        const errMsg = err && err.name === 'AbortError'
+          ? 'Waktu tunggu respons habis (timeout 20 detik). Silakan coba lagi.'
+          : (err && err.message ? err.message : String(err));
+
         container.innerHTML = `
           <div class="text-center py-3 space-y-2">
-            <p class="text-red-500">Gagal memuat analisis AI Nahwu & Sharaf: ${escapeHtml(err.message)}</p>
+            <p class="text-red-500">Gagal memuat analisis AI Nahwu &amp; Sharaf: ${escapeHtml(errMsg)}</p>
             <button type="button" onclick="fetchNahwuSharafAnalysis(state.activeWordContext)" class="px-3 py-1.5 rounded-lg bg-emeraldLux-900 text-goldLux-400 font-semibold">Coba Lagi</button>
           </div>
         `;
@@ -3337,6 +3430,38 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
       });
     }
 
+    function applyUiFontSize(newSize) {
+      const clamped = Math.max(14, Math.min(22, Number(newSize) || 16));
+      state.uiFontSize = clamped;
+      document.documentElement.style.fontSize = `${clamped}px`;
+
+      const lblDesktop = document.getElementById('ui-font-size-label');
+      const lblMobile = document.getElementById('ui-font-size-mobile-label');
+      if (lblDesktop) lblDesktop.textContent = `${clamped}px`;
+      if (lblMobile) lblMobile.textContent = `${clamped}px`;
+
+      try {
+        localStorage.setItem('quranq_ui_font_size', String(clamped));
+      } catch (e) {}
+    }
+
+    function initUiFontSize() {
+      let saved = 16;
+      try {
+        const raw = localStorage.getItem('quranq_ui_font_size');
+        if (raw) saved = parseInt(raw, 10);
+      } catch (e) {}
+      applyUiFontSize(saved);
+
+      const decHandler = () => applyUiFontSize(state.uiFontSize - 1);
+      const incHandler = () => applyUiFontSize(state.uiFontSize + 1);
+
+      document.getElementById('ui-font-dec-btn')?.addEventListener('click', decHandler);
+      document.getElementById('ui-font-inc-btn')?.addEventListener('click', incHandler);
+      document.getElementById('ui-font-dec-mobile')?.addEventListener('click', decHandler);
+      document.getElementById('ui-font-inc-mobile')?.addEventListener('click', incHandler);
+    }
+
     function initQuranPWA() {
       const canvas = document.createElement('canvas');
       canvas.width = 512;
@@ -3467,6 +3592,7 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
       initTheme();
+      initUiFontSize();
       initQoriSelection();
       initRepeatSelection();
       initLoopSurahSelection();
