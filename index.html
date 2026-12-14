@@ -41,10 +41,6 @@
     }
   </script>
   <style>
-    body {
-      touch-action: manipulation;
-      -webkit-text-size-adjust: 100%;
-    }
     .islamic-pattern {
       background-color: #064E3B;
       background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d97706' fill-opacity='0.12'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
@@ -75,6 +71,28 @@
       background-color: rgba(251, 191, 36, 0.2);
       color: #FBBF24;
     }
+    body {
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+    .nahwu-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .dark .nahwu-card {
+      background-color: rgba(15, 23, 42, 0.75);
+      border-color: rgba(51, 65, 85, 0.7);
+    }
+    .nahwu-card-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #064E3B;
+    }
+    .dark .nahwu-card-title {
+      color: #FBBF24;
+    }
   </style>
 
   <!-- PWA & Ikon Al-Qur'an SVG (Emerald & Gold) -->
@@ -95,36 +113,29 @@
   <header class="sticky top-0 z-40 islamic-pattern text-white shadow-lg border-b border-goldLux-600/30">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
       <!-- Logo & Judul -->
-      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 transition shrink-0" aria-label="Buka Daftar Surah">
+      <div class="flex items-center gap-2.5">
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 transition" aria-label="Buka Daftar Surah">
           <i data-lucide="menu" class="w-5 h-5 text-goldLux-400"></i>
         </button>
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-goldLux-400 to-goldLux-600 flex items-center justify-center shadow-md shrink-0">
           <i data-lucide="book-open-check" class="w-5 h-5 text-emeraldLux-950"></i>
         </div>
-        <div class="truncate">
-          <h1 class="font-bold text-sm sm:text-lg tracking-tight leading-tight flex items-center gap-2 truncate">
-            QuranQ
-            <span class="hidden sm:inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-goldLux-500/20 text-goldLux-400 border border-goldLux-400/30">Explorer</span>
+        <div>
+          <h1 class="font-bold text-sm sm:text-lg tracking-tight leading-tight flex items-center gap-2">
+            Q
+            <span class="hidden sm:inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-goldLux-500/20 text-goldLux-400 border border-goldLux-400/30">QuranQ Explorer</span>
           </h1>
           <p class="text-[11px] text-emerald-200/80 hidden lg:block">Tajwid, Sifat Huruf, Tahsin AI & Journal</p>
         </div>
       </div>
 
       <!-- Kontrol Cepat -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2">
         <!-- Lompat ke Ayat -->
         <div class="hidden xl:flex items-center bg-white/10 rounded-xl px-2.5 py-1 border border-white/15">
           <i data-lucide="compass" class="w-4 h-4 text-goldLux-400 mr-1.5"></i>
           <input type="number" id="jump-ayah-input" min="1" placeholder="Ayat..." class="w-14 bg-transparent text-xs text-white placeholder-emerald-200/60 focus:outline-none">
-          <button id="jump-ayah-btn" type="button" class="text-xs font-medium text-goldLux-400 hover:text-goldLux-300 ml-1">Go</button>
-        </div>
-
-        <!-- Pengatur Ukuran Font Teks Aplikasi (A- / A+) -->
-        <div class="hidden sm:flex items-center gap-1 bg-white/10 rounded-xl px-2 py-1 border border-white/15" title="Ukuran Font Teks Aplikasi">
-          <button type="button" id="ui-font-dec-btn" class="px-1.5 py-0.5 rounded-lg hover:bg-white/15 text-xs font-bold text-amber-200 transition" aria-label="Perkecil Ukuran Font">A-</button>
-          <span id="ui-font-size-label" class="text-[11px] font-semibold text-white min-w-[34px] text-center">16px</span>
-          <button type="button" id="ui-font-inc-btn" class="px-1.5 py-0.5 rounded-lg hover:bg-white/15 text-xs font-bold text-goldLux-400 transition" aria-label="Perbesar Ukuran Font">A+</button>
+          <button id="jump-ayah-btn" class="text-xs font-medium text-goldLux-400 hover:text-goldLux-300 ml-1">Go</button>
         </div>
 
         <!-- Pengatur Ukuran Font Arab -->
@@ -134,40 +145,47 @@
           <span class="text-base font-arabic">ع</span>
         </div>
 
-        <!-- Tombol Ensiklopedia Sifat Huruf -->
-        <button id="open-sifat-guide-btn" type="button" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition items-center gap-1.5 text-xs font-medium" title="Ensiklopedia Sifatul Huruf">
+        <!-- Pengatur Ukuran Font Teks Aplikasi (A- / A+) -->
+        <div class="flex items-center gap-1 bg-white/10 rounded-xl px-2 py-1 border border-white/15" title="Ukuran Font Teks Aplikasi">
+          <button type="button" id="ui-font-dec-btn" class="px-1.5 py-0.5 rounded-lg hover:bg-white/15 text-xs font-bold text-amber-200 transition" aria-label="Perkecil Ukuran Font">A-</button>
+          <span id="ui-font-size-label" class="text-[11px] font-semibold text-white min-w-[34px] text-center">16px</span>
+          <button type="button" id="ui-font-inc-btn" class="px-1.5 py-0.5 rounded-lg hover:bg-white/15 text-xs font-bold text-goldLux-400 transition" aria-label="Perbesar Ukuran Font">A+</button>
+        </div>
+
+        <!-- Tombol Ensiklopedia Sifat Huruf (tampil mulai tablet/desktop) -->
+        <button id="open-sifat-guide-btn" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition items-center gap-1.5 text-xs font-medium" title="Ensiklopedia Sifatul Huruf">
           <i data-lucide="languages" class="w-4 h-4 text-goldLux-400"></i>
           <span class="hidden md:inline">Sifat Huruf</span>
         </button>
 
-        <!-- Tombol Journal Language Qur'an -->
-        <button id="open-journal-btn" type="button" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 transition items-center gap-1.5 text-xs font-medium relative" title="Journal Language Qur'an">
+        <!-- Tombol Journal Language Qur'an (tampil mulai sm) -->
+        <button id="open-journal-btn" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 transition items-center gap-1.5 text-xs font-medium relative" title="Journal Language Qur'an">
           <i data-lucide="notebook-pen" class="w-4 h-4 text-goldLux-400"></i>
           <span>Jurnal</span>
           <span id="journal-count-badge" class="hidden px-1.5 py-0.2 rounded-full bg-goldLux-500 text-emeraldLux-950 text-[10px] font-bold">0</span>
         </button>
 
-        <!-- Tombol Bookmark & Riwayat Bacaan -->
-        <button id="open-bookmark-btn" type="button" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition items-center gap-1.5 text-xs font-medium relative" title="Ayat Favorit & Riwayat Bacaan">
+        <!-- Tombol Bookmark & Riwayat Bacaan (tampil mulai sm) -->
+        <button id="open-bookmark-btn" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition flex items-center gap-1.5 text-xs font-medium relative" title="Ayat Favorit & Riwayat Bacaan">
           <i data-lucide="bookmark" class="w-4 h-4 text-goldLux-400"></i>
           <span>Bookmark</span>
           <span id="bookmark-count-badge" class="hidden px-1.5 py-0.2 rounded-full bg-goldLux-500 text-emeraldLux-950 text-[10px] font-bold">0</span>
         </button>
 
         <!-- Tombol Smart AI & Global Search -->
-        <button id="open-ai-search-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-goldLux-500 hover:bg-goldLux-400 text-emeraldLux-950 transition flex items-center gap-1.5 text-xs font-bold shadow-md shrink-0" title="Pencarian Kompleks & Tanya AI Qur'an">
+        <button id="open-ai-search-btn" class="px-2.5 sm:px-3 py-2 rounded-xl bg-goldLux-500 hover:bg-goldLux-400 text-emeraldLux-950 transition flex items-center gap-1.5 text-xs font-bold shadow-md shrink-0" title="Pencarian Kompleks & Tanya AI Qur'an">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
           <span>Tanya AI</span>
         </button>
 
         <!-- Dark Mode Toggle -->
-        <button id="theme-toggle" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 transition shrink-0" aria-label="Ubah Tema">
+        <button id="theme-toggle" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 transition shrink-0" aria-label="Ubah Tema">
           <i data-lucide="moon" id="theme-icon-dark" class="w-4 h-4 hidden"></i>
           <i data-lucide="sun" id="theme-icon-light" class="w-4 h-4"></i>
         </button>
 
         <!-- Tombol Install PWA -->
-        <button id="btn-install-pwa" type="button" onclick="installPWA()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow-md transition-all cursor-pointer shrink-0">
+        <button id="btn-install-pwa" onclick="installPWA()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow-md transition-all cursor-pointer shrink-0">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>Install</span>
         </button>
@@ -187,7 +205,7 @@
               <i data-lucide="list-ordered" class="w-4 h-4"></i>
               Daftar 114 Surah
             </h2>
-            <button id="close-sidebar-btn" type="button" class="md:hidden p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500">
+            <button id="close-sidebar-btn" class="md:hidden p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
@@ -198,9 +216,9 @@
           </div>
 
           <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-medium">
-            <button type="button" data-filter="all" class="filter-btn active py-1.5 rounded-lg bg-white dark:bg-slate-700 text-emeraldLux-900 dark:text-goldLux-400 shadow-sm transition">Semua</button>
-            <button type="button" data-filter="Meccan" class="filter-btn py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">Makkiyah</button>
-            <button type="button" data-filter="Medinan" class="filter-btn py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">Madaniyah</button>
+            <button data-filter="all" class="filter-btn active py-1.5 rounded-lg bg-white dark:bg-slate-700 text-emeraldLux-900 dark:text-goldLux-400 shadow-sm transition">Semua</button>
+            <button data-filter="Meccan" class="filter-btn py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">Makkiyah</button>
+            <button data-filter="Medinan" class="filter-btn py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">Madaniyah</button>
           </div>
         </div>
 
@@ -251,11 +269,11 @@
         <!-- Kontrol Pemutar Audio Surah, Dropdown Qori, Ulangan & Salin Data -->
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-3 mt-4 pt-3 border-t border-white/10">
           <div class="flex flex-wrap items-center gap-2">
-            <button id="play-surah-btn" type="button" class="px-4 py-2 rounded-xl bg-goldLux-500 hover:bg-goldLux-400 text-emeraldLux-950 font-semibold text-xs flex items-center gap-2 shadow transition">
+            <button id="play-surah-btn" class="px-4 py-2 rounded-xl bg-goldLux-500 hover:bg-goldLux-400 text-emeraldLux-950 font-semibold text-xs flex items-center gap-2 shadow transition">
               <i data-lucide="play" class="w-4 h-4 fill-current"></i>
               <span>Putar Murottal Surah</span>
             </button>
-            <button id="stop-audio-btn" type="button" class="hidden px-3 py-2 rounded-xl bg-red-500/80 hover:bg-red-500 text-white font-medium text-xs flex items-center gap-1.5 transition">
+            <button id="stop-audio-btn" class="hidden px-3 py-2 rounded-xl bg-red-500/80 hover:bg-red-500 text-white font-medium text-xs flex items-center gap-1.5 transition">
               <i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i>
               <span>Berhenti</span>
             </button>
@@ -264,21 +282,21 @@
               <i data-lucide="headphones" class="w-3.5 h-3.5 text-goldLux-400 shrink-0"></i>
               <label for="qori-select" class="text-[11px] text-emerald-100/90 hidden sm:inline">Qori:</label>
               <select id="qori-select" class="bg-emeraldLux-950/90 text-goldLux-400 text-xs font-semibold rounded-lg px-2 py-0.5 border border-goldLux-500/30 focus:outline-none">
-                <option value="Alafasy_128kbps">1. Alafasy</option>
-                <option value="Ghamadi_40kbps">2. Alghamidy</option>
+                <option value="Alafasy_128kbps">1. Musyari Rasyid Alafasy</option>
+                <option value="Ghamadi_40kbps">2. Sa'ad Alghamidy</option>
                 <option value="Abdullah_Basfar_192kbps">3. Ali Basfar</option>
-                <option value="Hudhaify_128kbps">4. Hudzaifi</option>
+                <option value="Hudhaify_128kbps">4. Ali Hudzaifi</option>
                 <option value="Abdullah_Matroud_128kbps" selected>5. Abdullah Almatrud</option>
                 <option value="Abdurrahmaan_As-Sudais_192kbps">6. Abdurrahman Assudais</option>
                 <option value="Saood_bin_Ibraaheem_Ash-Shuraym_128kbps">7. Suud Assuraim</option>
                 <option value="Abu_Bakr_Ash-Shaatree_128kbps">8. Abu Bakar Syatiri</option>
-                <option value="Hani_Rifai_192kbps">9. Hani Rifai</option>
-                <option value="Husary_128kbps">10. Alkhusari</option>
+                <option value="Hani_Rifai_192kbps">9. Hani Ar-Rifai</option>
+                <option value="Husary_128kbps">10. Mahmud Khalil Alkhusari</option>
                 <option value="MaherAlMuaiqly128kbps">11. Maher Almu'aiqily</option>
                 <option value="Muhammad_Ayyoub_128kbps">12. Muhammad Ayub</option>
                 <option value="Yasser_Ad-Dussary_128kbps">13. Yasir Addosary</option>
                 <option value="Minshawy_Murattal_128kbps">14. Alminsyawi</option>
-                <option value="Ayman_Sowaid_64kbps">15. Syaikh Ayman Suwaid</option>
+                <option value="Ayman_Sowaid_64kbps">15. Ayman Suwaid</option>
               </select>
             </div>
 
@@ -301,7 +319,7 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button id="copy-surah-json-btn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1.5 transition">
+            <button id="copy-surah-json-btn" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1.5 transition">
               <i data-lucide="file-json" class="w-3.5 h-3.5 text-goldLux-400"></i>
               <span>Salin JSON Statistik</span>
             </button>
@@ -333,9 +351,9 @@
       </section>
 
       <!-- Info Interaktif Mode Per Kata & Koreksi Bacaan -->
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 rounded-xl px-4 py-3 text-xs text-amber-900 dark:text-amber-200">
-        <div class="flex items-start sm:items-center gap-2">
-          <i data-lucide="sparkles" class="w-4 h-4 text-goldLux-600 shrink-0 mt-0.5 sm:mt-0"></i>
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 rounded-xl px-4 py-2.5 text-xs text-amber-900 dark:text-amber-200">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-goldLux-600 shrink-0"></i>
           <span><strong>Fitur Interaktif:</strong> Klik <strong>kata Arab</strong> untuk bedah Tajwid, Sifat Huruf, Nahwu/Sharaf • Klik <strong>🎤 Simak</strong> untuk koreksi bacaan suara • Klik <strong>📓 Jurnal</strong> untuk tadabbur bahasa.</span>
         </div>
         <div class="flex flex-wrap items-center justify-end gap-2 lg:hidden w-full pt-1.5">
@@ -386,7 +404,7 @@
             <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
             <span>+ Jurnal Kata</span>
           </button>
-          <button id="close-word-modal" type="button" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white">
+          <button id="close-word-modal" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -405,13 +423,13 @@
 
         <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-[11px] sm:text-xs font-semibold">
           <button type="button" data-wordtab="tajwid" class="word-tab-btn active py-2 rounded-lg bg-white dark:bg-slate-700 text-emeraldLux-900 dark:text-goldLux-400 shadow-xs transition">
-            1. Tajwid & Huruf
+1. Tajwid & Huruf
           </button>
           <button type="button" data-wordtab="nahwu" class="word-tab-btn py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-            2. Nahwu & Sharaf
+2. Nahwu & Sharaf
           </button>
           <button type="button" data-wordtab="sifat" class="word-tab-btn py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-            3. Ilmu Sifat Huruf
+3. Ilmu Sifat Huruf
           </button>
         </div>
 
@@ -462,7 +480,7 @@
             <p id="recite-modal-subtitle" class="text-[11px] text-emerald-200/80">Qur'an Surat Al-Fatihah (1:1)</p>
           </div>
         </div>
-        <button id="close-recitation-modal" type="button" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+        <button id="close-recitation-modal" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -530,7 +548,7 @@
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span class="hidden sm:inline">Ekspor .MD</span>
           </button>
-          <button id="close-journal-modal" type="button" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <button id="close-journal-modal" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
@@ -609,7 +627,7 @@
             <p class="text-[11px] text-emerald-200/80">Sifat Berlawanan (Mutadhadah) & Sifat Tunggal (Ghairu Mutadhadah)</p>
           </div>
         </div>
-        <button id="close-sifat-guide-modal" type="button" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+        <button id="close-sifat-guide-modal" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -637,7 +655,7 @@
             <p class="text-[11px] text-emerald-200/80">Tanya statistik huruf, akhiran sukun, pencarian teks Arab &amp; terjemah lintas 114 surah</p>
           </div>
         </div>
-        <button id="close-ai-search-modal" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+        <button id="close-ai-search-modal" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -767,7 +785,7 @@
             <p class="text-[11px] text-emerald-200/80">Akses cepat ayat favorit tersimpan dan jejak bacaan terakhir Anda</p>
           </div>
         </div>
-        <button id="close-bookmark-modal" type="button" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+        <button id="close-bookmark-modal" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1242,38 +1260,6 @@
       document.getElementById('theme-icon-light').classList.toggle('hidden', !isDark);
     }
 
-    function applyUiFontSize(newSize) {
-      const clamped = Math.max(14, Math.min(22, Number(newSize) || 16));
-      state.uiFontSize = clamped;
-      document.documentElement.style.fontSize = `${clamped}px`;
-
-      const lblDesktop = document.getElementById('ui-font-size-label');
-      const lblMobile = document.getElementById('ui-font-size-mobile-label');
-      if (lblDesktop) lblDesktop.textContent = `${clamped}px`;
-      if (lblMobile) lblMobile.textContent = `${clamped}px`;
-
-      try {
-        localStorage.setItem('quranq_ui_font_size', String(clamped));
-      } catch (e) {}
-    }
-
-    function initUiFontSize() {
-      let saved = 16;
-      try {
-        const raw = localStorage.getItem('quranq_ui_font_size');
-        if (raw) saved = parseInt(raw, 10);
-      } catch (e) {}
-      applyUiFontSize(saved);
-
-      const decHandler = () => applyUiFontSize(state.uiFontSize - 1);
-      const incHandler = () => applyUiFontSize(state.uiFontSize + 1);
-
-      document.getElementById('ui-font-dec-btn')?.addEventListener('click', decHandler);
-      document.getElementById('ui-font-inc-btn')?.addEventListener('click', incHandler);
-      document.getElementById('ui-font-dec-mobile')?.addEventListener('click', decHandler);
-      document.getElementById('ui-font-inc-mobile')?.addEventListener('click', incHandler);
-    }
-
     function initQoriSelection() {
       try {
         const savedQori = localStorage.getItem('quranq_selected_qori');
@@ -1426,7 +1412,7 @@
           : 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60';
 
         return `
-          <button type="button" onclick="selectSurah(${s.number})" class="w-full text-left p-2.5 rounded-xl transition flex items-center justify-between gap-2 ${isActive ? 'bg-emeraldLux-900 text-white shadow-md' : 'hover:bg-slate-100 dark:hover:bg-slate-800/70'}">
+          <button onclick="selectSurah(${s.number})" class="w-full text-left p-2.5 rounded-xl transition flex items-center justify-between gap-2 ${isActive ? 'bg-emeraldLux-900 text-white shadow-md' : 'hover:bg-slate-100 dark:hover:bg-slate-800/70'}">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${isActive ? 'bg-goldLux-500 text-emeraldLux-950' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">
                 ${s.number}
@@ -1484,7 +1470,7 @@
     function buildBookmarkButtonHTML(surahNumber, numberInSurah) {
       const active = isBookmarkedAyah(surahNumber, numberInSurah);
       return `
-        <button type="button" id="bookmark-btn-${surahNumber}-${numberInSurah}" onclick="toggleBookmarkAyah(${surahNumber}, ${numberInSurah})" class="p-2 rounded-xl ${active ? 'bg-amber-100 dark:bg-amber-950 text-goldLux-600 dark:text-goldLux-400 ring-1 ring-goldLux-500/50' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'} hover:bg-goldLux-500/20 transition" title="${active ? 'Hapus dari Bookmark' : 'Simpan ke Bookmark'}">
+        <button id="bookmark-btn-${surahNumber}-${numberInSurah}" onclick="toggleBookmarkAyah(${surahNumber}, ${numberInSurah})" class="p-2 rounded-xl ${active ? 'bg-amber-100 dark:bg-amber-950 text-goldLux-600 dark:text-goldLux-400 ring-1 ring-goldLux-500/50' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'} hover:bg-goldLux-500/20 transition" title="${active ? 'Hapus dari Bookmark' : 'Simpan ke Bookmark'}">
           <i data-lucide="bookmark" class="w-4 h-4 ${active ? 'fill-current' : ''}"></i>
         </button>
       `;
@@ -1619,19 +1605,19 @@
                   </span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="openRecitationModal(${idx})" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 hover:bg-emeraldLux-900 hover:text-goldLux-400 text-emeraldLux-900 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 text-[11px] font-semibold flex items-center gap-1 transition" title="Simak & Koreksi Bacaan dengan AI">
+                  <button onclick="openRecitationModal(${idx})" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 hover:bg-emeraldLux-900 hover:text-goldLux-400 text-emeraldLux-900 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 text-[11px] font-semibold flex items-center gap-1 transition" title="Simak & Koreksi Bacaan dengan AI">
                     <i data-lucide="mic" class="w-3.5 h-3.5"></i>
                     <span>Simak</span>
                   </button>
-                  <button type="button" onclick="openJournalForAyah(${idx})" class="px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-goldLux-500 hover:text-emeraldLux-950 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 text-[11px] font-semibold flex items-center gap-1 transition" title="Tulis Journal Language Qur'an">
+                  <button onclick="openJournalForAyah(${idx})" class="px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-goldLux-500 hover:text-emeraldLux-950 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 text-[11px] font-semibold flex items-center gap-1 transition" title="Tulis Journal Language Qur'an">
                     <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
                     <span>Jurnal</span>
                   </button>
                   ${buildBookmarkButtonHTML(surahNumber, numberInSurah)}
-                  <button type="button" onclick="playSingleAyah(${idx})" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-goldLux-500/20 text-emeraldLux-900 dark:text-goldLux-400 transition" title="Putar Audio Qori">
+                  <button onclick="playSingleAyah(${idx})" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-goldLux-500/20 text-emeraldLux-900 dark:text-goldLux-400 transition" title="Putar Audio Qori">
                     <i data-lucide="volume-2" class="w-4 h-4"></i>
                   </button>
-                  <button type="button" onclick="copyAyahText(${surahNumber}, ${numberInSurah}, '${escapeHtml(arabicText)}', '${escapeHtml(translationText)}')" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-goldLux-500/20 text-slate-600 dark:text-slate-300 transition" title="Salin Ayat & Terjemah">
+                  <button onclick="copyAyahText(${surahNumber}, ${numberInSurah}, '${escapeHtml(arabicText)}', '${escapeHtml(translationText)}')" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-goldLux-500/20 text-slate-600 dark:text-slate-300 transition" title="Salin Ayat & Terjemah">
                     <i data-lucide="copy" class="w-4 h-4"></i>
                   </button>
                 </div>
@@ -1689,7 +1675,7 @@
         ayahListEl.innerHTML = `
           <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-red-200 dark:border-red-900/50 space-y-3">
             <p class="text-sm text-red-500 font-medium">Gagal memuat ayat surah. Koneksi internet terputus atau server sedang sibuk.</p>
-            <button type="button" onclick="loadSurah(${surahNumber})" class="px-4 py-2 rounded-xl bg-emeraldLux-900 text-goldLux-400 text-xs font-semibold hover:bg-emeraldLux-800 transition">Muat Ulang</button>
+            <button onclick="loadSurah(${surahNumber})" class="px-4 py-2 rounded-xl bg-emeraldLux-900 text-goldLux-400 text-xs font-semibold hover:bg-emeraldLux-800 transition">Muat Ulang</button>
           </div>
         `;
       }
@@ -2131,7 +2117,7 @@ Terjemahan Ayat: "${ctx.ayahTranslation || ''}"`;
       const resultContainer = document.getElementById('recite-result-container');
       const feedbackEl = document.getElementById('recite-feedback-text');
       resultContainer.classList.remove('hidden');
-      feedbackEl.innerHTML = `<div class="flex items-center gap-2 text-emeraldLux-900 dark:text-goldLux-400"><i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>AI sedang menyimak bacaan Anda (cek harakat, mad, ghunnah, &amp; makhraj)...</span></div>`;
+      feedbackEl.innerHTML = `<div class="flex items-center gap-2 text-emeraldLux-900 dark:text-goldLux-400"><i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>AI sedang menyimak bacaan Anda (cek harakat, mad, ghunnah, & makhraj)...</span></div>`;
       if (window.lucide) lucide.createIcons();
 
       try {
@@ -2142,30 +2128,29 @@ Terjemahan Ayat: "${ctx.ayahTranslation || ''}"`;
           reader.readAsDataURL(audioBlob);
         });
 
-        const prompt = `Anda adalah Penguji Tahsin yang teliti. Dengarkan audio bacaan berikut secara fonetik apa adanya tanpa mengasumsikan benar.
-Target (${formatSurahRef(state.reciteContext.surahName, state.reciteContext.surahNumber, state.reciteContext.ayahNum, true)}): "${state.reciteContext.arabicText}"
+        const prompt = `Anda adalah Penguji Tahsin & Qira'at bersanad yang SANGAT TELITI dan KRITIS. Dengarkan rekaman audio bacaan pengguna berikut ini secara fonetik murni tanpa mengasumsikan bacaannya benar.
 
-Audit ringkas & tegas dalam Bahasa Indonesia (tanpa tag HTML):
-1. Jika ada salah makhraj, harakat, atau panjang mad: awali dengan "Perlu Perbaikan (Ditemukan Kesalahan Makhraj/Bacaan):" lalu sebutkan kata yang salah dan cara memperbaikinya.
-2. Jika seluruh huruf, harakat, mad, dan tajwid sudah tepat: nyatakan "Bacaan Sudah Tepat".`;
+Teks mushaf standar yang seharusnya dibaca:
+${formatSurahRef(state.reciteContext.surahName, state.reciteContext.surahNumber, state.reciteContext.ayahNum, true)}:
+"${state.reciteContext.arabicText}"
 
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 20000);
-        let res;
-        try {
-          res = await fetch(GAS_PROXY_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              prompt: prompt,
-              audioBase64: base64Audio,
-              audioMimeType: mimeType
-            }),
-            signal: controller.signal
-          });
-        } finally {
-          clearTimeout(timer);
-        }
+Lakukan audit ketat dengan langkah wajib berikut:
+1. **Transkripsi Fonetik Apa Adanya**: Dengarkan setiap huruf yang diucapkan pembicara. Jangan otomatis mengoreksi sendiri di kepala Anda. Jika pembicara mengucapkan huruf yang salah makhraj (misalnya الْحَمْدُ dengan Ha pedas ح malah terdengar seperti هـ 'Alhamdu/Alhemdu', atau ع terdengar seperti أ, atau ص terdengar seperti س, atau ق terdengar seperti ك), CATAT sebagai KESALAHAN FATAL (Lahn Jali) karena mengubah huruf dan makna!
+2. **Audit Harakat & Panjang Mad**: Periksa apakah ada harakat fathah/kasrah/dhammah/sukun yang tertukar, atau mad yang dipendekkan/dipanjangkan tidak semestinya.
+3. **Audit Tajwid**: Periksa ghunnah, qalqalah, idgham, ikhfa, dan tafkhim/tarqiq.
+4. **Format Jawaban (Langsung & Tegas dalam Bahasa Indonesia, tanpa tag HTML)**:
+  - Jika ada kesalahan huruf/makhraj atau harakat sekecil apa pun: Awali dengan **"Perlu Perbaikan (Ditemukan Kesalahan Makhraj/Bacaan):"** lalu sebutkan kata yang salah, bunyi yang terdengar, dan cara membetulkan makhrajnya secara spesifik.
+  - Hanya nyatakan **"Bacaan Sudah Tepat"** apabila makhraj setiap huruf, harakat, dan panjang mad benar-benar bersih tanpa cacat.`;
+
+        const res = await fetch(GAS_PROXY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            prompt: prompt,
+            audioBase64: base64Audio,
+            audioMimeType: mimeType
+          })
+        });
 
         const data = await res.json();
         if (data.error) throw new Error(data.error);
@@ -2175,10 +2160,7 @@ Audit ringkas & tegas dalam Bahasa Indonesia (tanpa tag HTML):
         feedbackEl.innerHTML = formatSimpleMarkdown(feedback);
         speakIndonesianFeedback(feedback);
       } catch (err) {
-        const errMsg = err && err.name === 'AbortError'
-          ? 'Waktu tunggu evaluasi habis (timeout 20 detik). Coba rekam potongan lebih singkat.'
-          : (err && err.message ? err.message : String(err));
-        feedbackEl.innerHTML = `<span class="text-red-500">Gagal mengoreksi bacaan: ${escapeHtml(errMsg)}</span>`;
+        feedbackEl.innerHTML = `<span class="text-red-500">Gagal mengoreksi bacaan: ${escapeHtml(err.message)}</span>`;
       }
     }
 
@@ -2212,16 +2194,6 @@ Audit ringkas & tegas dalam Bahasa Indonesia (tanpa tag HTML):
       return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
     }
 
-    function speakWithDeviceVoice(spokenText) {
-      if ('speechSynthesis' in window) {
-        const fallback = new SpeechSynthesisUtterance(spokenText);
-        fallback.lang = 'id-ID';
-        fallback.pitch = 0.95;
-        fallback.rate = 1.0;
-        window.speechSynthesis.speak(fallback);
-      }
-    }
-
     async function speakIndonesianFeedback(text) {
       const spokenText = cleanAiResponseText(text);
       if (!spokenText) return;
@@ -2248,7 +2220,7 @@ Audit ringkas & tegas dalam Bahasa Indonesia (tanpa tag HTML):
             body: JSON.stringify({
               action: 'tts',
               voiceName: 'Charon',
-              text: spokenText.slice(0, 900)
+              text: spokenText
             }),
             signal: controller.signal
           });
@@ -2269,7 +2241,13 @@ Audit ringkas & tegas dalam Bahasa Indonesia (tanpa tag HTML):
         activeNarratorAudio = new Audio(audioUrl);
         await activeNarratorAudio.play();
       } catch (err) {
-        speakWithDeviceVoice(spokenText);
+        if ('speechSynthesis' in window) {
+          const fallback = new SpeechSynthesisUtterance(spokenText);
+          fallback.lang = 'id-ID';
+          fallback.pitch = 0.95;
+          fallback.rate = 1.0;
+          window.speechSynthesis.speak(fallback);
+        }
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -2858,7 +2836,7 @@ Audit ringkas & tegas dalam Bahasa Indonesia (tanpa tag HTML):
           <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
         </div>
         <div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none p-4 text-xs text-slate-500 dark:text-slate-400">
-          Menganalisis 114 surah &amp; menghitung struktur huruf...
+          Menganalisis 114 surah & menghitung struktur huruf...
         </div>
       `;
       chatContainer.appendChild(loadingBubble);
@@ -3396,6 +3374,12 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
       };
       document.getElementById('open-ai-search-btn').addEventListener('click', openAiModal);
       document.getElementById('mobile-nav-ai').addEventListener('click', openAiModal);
+      document.getElementById('open-about-tab-btn')?.addEventListener('click', () => {
+        aiModal.classList.remove('hidden');
+        aiModal.classList.add('flex');
+        switchAiModalTab('about');
+        if (window.lucide) lucide.createIcons();
+      });
       document.getElementById('close-ai-search-modal').addEventListener('click', () => {
         aiModal.classList.add('hidden');
         aiModal.classList.remove('flex');
@@ -3444,6 +3428,38 @@ ${localFacts.length > 0 ? JSON.stringify(localFacts, null, 2) : 'Tidak ada filte
         switchAiModalTab('about');
         if (window.lucide) lucide.createIcons();
       });
+    }
+
+    function applyUiFontSize(newSize) {
+      const clamped = Math.max(14, Math.min(22, Number(newSize) || 16));
+      state.uiFontSize = clamped;
+      document.documentElement.style.fontSize = `${clamped}px`;
+
+      const lblDesktop = document.getElementById('ui-font-size-label');
+      const lblMobile = document.getElementById('ui-font-size-mobile-label');
+      if (lblDesktop) lblDesktop.textContent = `${clamped}px`;
+      if (lblMobile) lblMobile.textContent = `${clamped}px`;
+
+      try {
+        localStorage.setItem('quranq_ui_font_size', String(clamped));
+      } catch (e) {}
+    }
+
+    function initUiFontSize() {
+      let saved = 16;
+      try {
+        const raw = localStorage.getItem('quranq_ui_font_size');
+        if (raw) saved = parseInt(raw, 10);
+      } catch (e) {}
+      applyUiFontSize(saved);
+
+      const decHandler = () => applyUiFontSize(state.uiFontSize - 1);
+      const incHandler = () => applyUiFontSize(state.uiFontSize + 1);
+
+      document.getElementById('ui-font-dec-btn')?.addEventListener('click', decHandler);
+      document.getElementById('ui-font-inc-btn')?.addEventListener('click', incHandler);
+      document.getElementById('ui-font-dec-mobile')?.addEventListener('click', decHandler);
+      document.getElementById('ui-font-inc-mobile')?.addEventListener('click', incHandler);
     }
 
     function initQuranPWA() {
