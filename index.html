@@ -152,46 +152,40 @@
           <button type="button" id="ui-font-inc-btn" class="px-1.5 py-0.5 rounded-lg hover:bg-white/15 text-xs font-bold text-goldLux-400 transition" aria-label="Perbesar Ukuran Font">A+</button>
         </div>
 
-        <!-- Tombol Ensiklopedia Sifat Huruf -->
-        <button id="open-sifat-guide-btn" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition flex items-center gap-1.5 text-xs font-medium" title="Ensiklopedia Sifatul Huruf">
+        <!-- Tombol Ensiklopedia Sifat Huruf (tampil mulai tablet/desktop) -->
+        <button id="open-sifat-guide-btn" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition items-center gap-1.5 text-xs font-medium" title="Ensiklopedia Sifatul Huruf">
           <i data-lucide="languages" class="w-4 h-4 text-goldLux-400"></i>
           <span class="hidden md:inline">Sifat Huruf</span>
         </button>
 
-        <!-- Tombol Popup Tab About -->
-        <button type="button" id="open-about-tab-btn" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 transition flex items-center gap-1.5 text-xs font-medium" title="Tentang Aplikasi QuranQ">
-          <i data-lucide="info" class="w-4 h-4 text-goldLux-400"></i>
-          <span class="hidden md:inline">About!</span>
-        </button>
-
-        <!-- Tombol Journal Language Qur'an -->
-        <button id="open-journal-btn" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 transition flex items-center gap-1.5 text-xs font-medium relative" title="Journal Language Qur'an">
+        <!-- Tombol Journal Language Qur'an (tampil mulai sm) -->
+        <button id="open-journal-btn" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 transition items-center gap-1.5 text-xs font-medium relative" title="Journal Language Qur'an">
           <i data-lucide="notebook-pen" class="w-4 h-4 text-goldLux-400"></i>
-          <span class="hidden sm:inline">Jurnal</span>
+          <span>Jurnal</span>
           <span id="journal-count-badge" class="hidden px-1.5 py-0.2 rounded-full bg-goldLux-500 text-emeraldLux-950 text-[10px] font-bold">0</span>
         </button>
 
-        <!-- Tombol Bookmark & Riwayat Bacaan -->
-        <button id="open-bookmark-btn" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition flex items-center gap-1.5 text-xs font-medium relative" title="Ayat Favorit & Riwayat Bacaan">
+        <!-- Tombol Bookmark & Riwayat Bacaan (tampil mulai sm) -->
+        <button id="open-bookmark-btn" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition flex items-center gap-1.5 text-xs font-medium relative" title="Ayat Favorit & Riwayat Bacaan">
           <i data-lucide="bookmark" class="w-4 h-4 text-goldLux-400"></i>
-          <span class="hidden sm:inline">Bookmark</span>
+          <span>Bookmark</span>
           <span id="bookmark-count-badge" class="hidden px-1.5 py-0.2 rounded-full bg-goldLux-500 text-emeraldLux-950 text-[10px] font-bold">0</span>
         </button>
 
         <!-- Tombol Smart AI & Global Search -->
-        <button id="open-ai-search-btn" class="px-2.5 sm:px-3 py-2 rounded-xl bg-goldLux-500 hover:bg-goldLux-400 text-emeraldLux-950 transition flex items-center gap-1.5 text-xs font-bold shadow-md" title="Pencarian Kompleks & Tanya AI Qur'an">
+        <button id="open-ai-search-btn" class="px-2.5 sm:px-3 py-2 rounded-xl bg-goldLux-500 hover:bg-goldLux-400 text-emeraldLux-950 transition flex items-center gap-1.5 text-xs font-bold shadow-md shrink-0" title="Pencarian Kompleks & Tanya AI Qur'an">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
-          <span></span>
+          <span>Tanya AI</span>
         </button>
 
         <!-- Dark Mode Toggle -->
-        <button id="theme-toggle" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 transition" aria-label="Ubah Tema">
+        <button id="theme-toggle" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 transition shrink-0" aria-label="Ubah Tema">
           <i data-lucide="moon" id="theme-icon-dark" class="w-4 h-4 hidden"></i>
           <i data-lucide="sun" id="theme-icon-light" class="w-4 h-4"></i>
         </button>
 
         <!-- Tombol Install PWA -->
-        <button id="btn-install-pwa" onclick="installPWA()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow-md transition-all cursor-pointer">
+        <button id="btn-install-pwa" onclick="installPWA()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow-md transition-all cursor-pointer shrink-0">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>Install</span>
         </button>
@@ -816,30 +810,30 @@
   </div>
 
   <!-- Bottom Navigation Bar Khusus Mobile -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-2 flex items-center justify-around text-[10px] font-medium">
-    <button id="mobile-nav-surah" class="flex flex-col items-center gap-1 text-emeraldLux-900 dark:text-goldLux-400">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1 py-2 flex items-center justify-around gap-1 text-[10px] font-medium">
+    <button id="mobile-nav-surah" type="button" class="flex flex-col items-center gap-1 text-emeraldLux-900 dark:text-goldLux-400 min-w-0">
       <i data-lucide="book-open" class="w-4 h-4"></i>
-      <span>Surah</span>
+      <span class="truncate">Surah</span>
     </button>
-    <button id="mobile-nav-sifat" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
+    <button id="mobile-nav-sifat" type="button" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 min-w-0">
       <i data-lucide="languages" class="w-4 h-4"></i>
-      <span>Sifat</span>
+      <span class="truncate">Sifat Huruf</span>
     </button>
-    <button id="mobile-nav-ai" class="flex flex-col items-center gap-1 text-goldLux-600 dark:text-goldLux-400">
+    <button id="mobile-nav-ai" type="button" class="flex flex-col items-center gap-1 text-goldLux-600 dark:text-goldLux-400 min-w-0">
       <i data-lucide="sparkles" class="w-4 h-4"></i>
-      <span>AI</span>
+      <span class="truncate">Tanya AI</span>
     </button>
-    <button id="mobile-nav-journal" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
+    <button id="mobile-nav-journal" type="button" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 min-w-0">
       <i data-lucide="notebook-pen" class="w-4 h-4"></i>
-      <span>Jurnal</span>
+      <span class="truncate">Jurnal</span>
     </button>
-    <button id="mobile-nav-about" type="button" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
+    <button id="mobile-nav-about" type="button" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 min-w-0">
       <i data-lucide="info" class="w-4 h-4"></i>
-      <span>Info</span>
+      <span class="truncate">About</span>
     </button>
-    <button id="mobile-nav-top" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
+    <button id="mobile-nav-top" type="button" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 min-w-0">
       <i data-lucide="arrow-up-circle" class="w-4 h-4"></i>
-      <span>Atas</span>
+      <span class="truncate">Atas</span>
     </button>
   </nav>
 
