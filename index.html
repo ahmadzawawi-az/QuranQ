@@ -122,8 +122,8 @@
         </div>
         <div>
           <h1 class="font-bold text-sm sm:text-lg tracking-tight leading-tight flex items-center gap-2">
-            QuranQ
-            <span class="hidden sm:inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-goldLux-500/20 text-goldLux-400 border border-goldLux-400/30">Explorer</span>
+            Q
+            <span class="hidden sm:inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-goldLux-500/20 text-goldLux-400 border border-goldLux-400/30">QuranQ Explorer</span>
           </h1>
           <p class="text-[11px] text-emerald-200/80 hidden lg:block">Tajwid, Sifat Huruf, Tahsin AI & Journal</p>
         </div>
@@ -181,7 +181,7 @@
         <!-- Tombol Smart AI & Global Search -->
         <button id="open-ai-search-btn" class="px-2.5 sm:px-3 py-2 rounded-xl bg-goldLux-500 hover:bg-goldLux-400 text-emeraldLux-950 transition flex items-center gap-1.5 text-xs font-bold shadow-md" title="Pencarian Kompleks & Tanya AI Qur'an">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
-          <span>AI</span>
+          <span></span>
         </button>
 
         <!-- Dark Mode Toggle -->
@@ -362,9 +362,13 @@
           <i data-lucide="sparkles" class="w-4 h-4 text-goldLux-600 shrink-0"></i>
           <span><strong>Fitur Interaktif:</strong> Klik <strong>kata Arab</strong> untuk bedah Tajwid, Sifat Huruf, Nahwu/Sharaf • Klik <strong>🎤 Simak</strong> untuk koreksi bacaan suara • Klik <strong>📓 Jurnal</strong> untuk tadabbur bahasa.</span>
         </div>
-        <div class="flex items-center gap-2 lg:hidden w-full justify-end pt-1">
-          <span class="text-[11px]">Ukuran Arab:</span>
-          <input type="range" id="font-size-slider-mobile" min="24" max="48" value="32" class="w-24 accent-goldLux-500">
+        <div class="flex flex-wrap items-center justify-end gap-2 lg:hidden w-full pt-1.5">
+          <span class="text-xs font-medium">Teks:</span>
+          <button type="button" id="ui-font-dec-mobile" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 text-xs font-bold">A-</button>
+          <span id="ui-font-size-mobile-label" class="text-xs font-semibold min-w-[34px] text-center">16px</span>
+          <button type="button" id="ui-font-inc-mobile" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 text-xs font-bold text-amber-700 dark:text-goldLux-400">A+</button>
+          <span class="text-xs font-medium ml-1">Arab:</span>
+          <input type="range" id="font-size-slider-mobile" min="26" max="50" value="34" class="w-24 accent-goldLux-500">
         </div>
       </div>
 
